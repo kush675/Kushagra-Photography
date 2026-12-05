@@ -16,6 +16,7 @@
   function renderPhoto(photo, index, container) {
     const figure = document.createElement('figure');
     figure.className = 'photo-card reveal' + (photo.width > photo.height ? ' landscape' : '');
+    figure.style.setProperty('--photo-ratio', String(photo.width / photo.height));
     const button = document.createElement('button');
     button.className = 'image-button'; button.dataset.photo = photo.id;
     button.setAttribute('aria-label', `Open ${photo.title}, photograph ${index+1}`);
