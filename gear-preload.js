@@ -6,12 +6,12 @@
     if (started) return;
     started = true;
     for (const [rel, href, as] of [
-      ['modulepreload', 'gear-render.bundle.js?v=2', 'script'],
+      ['modulepreload', 'gear-render.bundle.js?v=3', 'script'],
       ['prefetch', 'gear.html', 'document'],
-      ['prefetch', 'gear-poster.avif', 'image'],
       ['prefetch', 'gear-leather-relief.png', 'image'],
       ['prefetch', 'gear-leather-roughness.png', 'image'],
       ['prefetch', 'gear-leather-albedo.png', 'image'],
+      ['prefetch', 'gear-sensor-film.png', 'image'],
       ['prefetch', 'gear-sony-wordmark.png', 'image'],
       ['prefetch', 'gear-alpha-mark.png', 'image'],
       ['prefetch', 'gear-seven-mark.png', 'image']

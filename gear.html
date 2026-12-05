@@ -7,8 +7,7 @@
 <title>My Gear — Kushagra</title>
 <meta name="description" content="Explore Kushagra’s Sony a7V camera. Rotate the body, change the angle, and zoom in to its details.">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-<link rel="preload" as="image" href="gear-poster.avif" fetchpriority="high">
-<link rel="stylesheet" href="gear.css?v=2">
+<link rel="stylesheet" href="gear.css?v=3">
 <script type="importmap">{"imports":{"three":"./gear-three.module.js"}}</script>
 <script>
 performance.mark('gear-document-start');
@@ -17,7 +16,7 @@ performance.mark('gear-document-start');
     const stage = document.getElementById('gear-stage');
     if (!stage || stage.dataset.ready === 'true' || stage.dataset.ready === 'false') return;
     document.getElementById('gear-error').hidden = false;
-    document.getElementById('gear-status').textContent = 'The interactive view could not start. You can still see the camera preview.';
+    document.getElementById('gear-status').textContent = 'The 3D camera could not start. Reload the view to try again.';
     stage.setAttribute('aria-busy', 'false');
     stage.dataset.ready = 'false';
     document.querySelectorAll('.gear-toolbar button').forEach(button => { button.disabled = true; });
@@ -27,21 +26,11 @@ performance.mark('gear-document-start');
     if (event.target instanceof HTMLScriptElement && event.target.type === 'module') showLoadFailure();
   }, true);
   window.addEventListener('DOMContentLoaded', () => {
-    const poster = document.getElementById('gear-poster');
-    const stage = document.getElementById('gear-stage');
-    const posterReady = () => {
-      stage.dataset.posterReady = 'true';
-      stage.dataset.posterMs = String(Math.round(performance.now()));
-      performance.mark('gear-poster-ready');
-    };
-    if (poster.complete && poster.naturalWidth) posterReady();
-    else poster.addEventListener('load', posterReady, { once:true });
-    poster.addEventListener('error', () => { poster.hidden = true; }, { once:true });
     setTimeout(showLoadFailure, 20000);
   }, { once:true });
 })();
 </script>
-<script type="module" src="./gear-render.bundle.js?v=2"></script>
+<script type="module" src="./gear-render.bundle.js?v=3"></script>
 </head>
 <body class="gear-page">
 <a class="skip-link" href="#gear-canvas">Skip to the camera</a>
@@ -50,14 +39,13 @@ performance.mark('gear-document-start');
   <nav aria-label="Main navigation"><a href="gear.html" aria-current="page">My Gear</a><a href="./#work">Work</a><a href="./#about">About</a></nav>
 </header>
 <main class="gear-main">
-  <section id="gear-stage" class="gear-stage" role="region" aria-label="Interactive Sony a7V camera" aria-describedby="gear-help" aria-busy="true" data-view="front" data-ready="pending">
-    <img id="gear-poster" class="gear-poster" src="gear-poster.avif" width="500" height="500" alt="Sony a7V camera body preview" decoding="async" fetchpriority="high">
+  <section id="gear-stage" class="gear-stage" role="region" aria-label="Interactive Sony a7V camera" aria-describedby="gear-help" aria-busy="true" data-view="front" data-ready="pending" data-detail-ready="pending">
     <canvas id="gear-canvas" tabindex="-1" aria-hidden="true" aria-label="Sony a7V 3D model. Drag to rotate, scroll to zoom, or use arrow keys. Press 0 to reset."></canvas>
     <div id="gear-error" class="gear-error" hidden><p>The interactive view couldn’t start.</p><button id="gear-retry" type="button">Retry</button></div>
   </section>
   <p class="gear-pointer-help" aria-hidden="true"><span class="gear-mouse-help">Drag to rotate · Scroll to zoom</span><span class="gear-touch-help">Drag to rotate · Pinch to zoom</span></p>
   <div class="gear-toolbar" aria-label="Camera viewer controls">
-    <details class="gear-angle-menu"><summary>Angles</summary><div class="gear-presets" role="group" aria-label="Camera angles"><button type="button" data-view="front" aria-pressed="true" disabled>Front</button><button type="button" data-view="back" aria-pressed="false" disabled>Back</button><button type="button" data-view="top" aria-pressed="false" disabled>Top</button><button type="button" data-view="bottom" aria-pressed="false" disabled>Bottom</button></div></details>
+    <details class="gear-angle-menu"><summary>Angles</summary><div class="gear-presets" role="group" aria-label="Camera angles"><button type="button" data-view="front" aria-pressed="true" disabled>Front</button><button type="button" data-view="back" aria-pressed="false" disabled>Back</button><button type="button" data-view="top" aria-pressed="false" disabled>Top</button><button type="button" data-view="bottom" aria-pressed="false" disabled>Bottom</button><button type="button" data-view="grip" aria-pressed="false" disabled>Grip side</button><button type="button" data-view="ports" aria-pressed="false" disabled>Ports side</button></div></details>
     <div class="gear-zoom" role="group" aria-label="Zoom controls"><button id="gear-minus" type="button" aria-label="Zoom out" disabled>−</button><output id="gear-zoom-level" aria-live="off">100%</output><button id="gear-plus" type="button" aria-label="Zoom in" disabled>+</button></div>
     <button id="gear-auto" type="button" aria-pressed="false" disabled>Auto rotate</button>
     <button id="gear-reset" type="button" disabled>Reset</button>
