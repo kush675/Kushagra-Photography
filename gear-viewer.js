@@ -312,7 +312,7 @@ try {
   environment.dispose();
   pmrem.dispose();
 
-  const model = createCameraModel();
+  const model = await createCameraModel();
   modelRoot = model;
   stage.dataset.modelBuildMs = String(Math.round(performance.now() - modelStarted));
   const textureStarted = performance.now();
