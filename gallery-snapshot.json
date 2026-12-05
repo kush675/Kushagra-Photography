@@ -296,12 +296,12 @@
       "alt": "A seated model wearing dark sunglasses and a fur-trimmed brown jacket against a pale studio backdrop.",
       "width": 4672,
       "height": 7008,
-      "src": "DSC06924-a954cfa312f8-1600.jpg",
-      "srcset": "DSC06924-a954cfa312f8-800.jpg 800w, DSC06924-a954cfa312f8-1600.jpg 1600w",
-      "full": "/native-assets/DSC06924-a954cfa312f8.jpg",
+      "src": "DSC06924-2-339612dd8c88-1600.jpg",
+      "srcset": "DSC06924-2-339612dd8c88-800.jpg 800w, DSC06924-2-339612dd8c88-1600.jpg 1600w",
+      "full": "/native-assets/DSC06924-2-339612dd8c88.jpg",
       "quality": {
         "id": "studio-dsc06924",
-        "revision": "c60893bf6855c28015f26c96c2f270887ddd7481a53a2513f01b182d089aa41e",
+        "revision": "7137f284f02fb055377dfd2023a4c2013504d3c99a7f9107ec1076e518d37d7a",
         "width": 4672,
         "height": 7008,
         "tileSize": 512,
@@ -330,7 +330,7 @@
             "height": 1752,
             "columns": 3,
             "rows": 4,
-            "overview": "/quality/studio-dsc06924/c60893bf6855c28015f26c96c2f270887ddd7481a53a2513f01b182d089aa41e/2/overview"
+            "overview": "/quality/studio-dsc06924/7137f284f02fb055377dfd2023a4c2013504d3c99a7f9107ec1076e518d37d7a/2/overview"
           },
           {
             "level": 3,
@@ -338,7 +338,7 @@
             "height": 876,
             "columns": 2,
             "rows": 2,
-            "overview": "/quality/studio-dsc06924/c60893bf6855c28015f26c96c2f270887ddd7481a53a2513f01b182d089aa41e/3/overview"
+            "overview": "/quality/studio-dsc06924/7137f284f02fb055377dfd2023a4c2013504d3c99a7f9107ec1076e518d37d7a/3/overview"
           },
           {
             "level": 4,
@@ -346,10 +346,10 @@
             "height": 438,
             "columns": 1,
             "rows": 1,
-            "overview": "/quality/studio-dsc06924/c60893bf6855c28015f26c96c2f270887ddd7481a53a2513f01b182d089aa41e/4/overview"
+            "overview": "/quality/studio-dsc06924/7137f284f02fb055377dfd2023a4c2013504d3c99a7f9107ec1076e518d37d7a/4/overview"
           }
         ],
-        "base": "/quality/studio-dsc06924/c60893bf6855c28015f26c96c2f270887ddd7481a53a2513f01b182d089aa41e"
+        "base": "/quality/studio-dsc06924/7137f284f02fb055377dfd2023a4c2013504d3c99a7f9107ec1076e518d37d7a"
       }
     },
     {
