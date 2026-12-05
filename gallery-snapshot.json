@@ -615,15 +615,22 @@
       "id": "studio-dsc07314",
       "title": "Studio study VI",
       "category": "Studio",
-      "alt": "A dark, front-facing portrait of a person wrapped in cream cloth, with both eyes visible between the folds.",
+      "alt": "A front-facing portrait of a person wrapped in cream cloth, with both eyes visible between the folds.",
       "width": 4672,
       "height": 7008,
-      "src": "DSC07314-ed9dd996ec38-1600.jpg",
-      "srcset": "DSC07314-ed9dd996ec38-800.jpg 800w, DSC07314-ed9dd996ec38-1600.jpg 1600w",
-      "full": "/native-assets/DSC07314-ed9dd996ec38.jpg",
+      "src": "DSC07314-b9c8debe7b3a-1600.jpg",
+      "srcset": "DSC07314-b9c8debe7b3a-800.jpg 800w, DSC07314-b9c8debe7b3a-1600.jpg 1600w",
+      "full": {
+        "parts": [
+          "/native-assets/DSC07314-b9c8debe7b3a.jpg.part01.bin",
+          "/native-assets/DSC07314-b9c8debe7b3a.jpg.part02.bin"
+        ],
+        "type": "image/jpeg",
+        "filename": "DSC07314-b9c8debe7b3a.jpg"
+      },
       "quality": {
         "id": "studio-dsc07314",
-        "revision": "158a36e8c88b399e4e1da65d40083f355be616965646bad446dd996616df152f",
+        "revision": "b39201d6c8bf26627c3b04f4ee3cd63e68bc1038b1db68290a0f81ec33bf0f13",
         "width": 4672,
         "height": 7008,
         "tileSize": 512,
@@ -652,7 +659,7 @@
             "height": 1752,
             "columns": 3,
             "rows": 4,
-            "overview": "/quality/studio-dsc07314/158a36e8c88b399e4e1da65d40083f355be616965646bad446dd996616df152f/2/overview"
+            "overview": "/quality/studio-dsc07314/b39201d6c8bf26627c3b04f4ee3cd63e68bc1038b1db68290a0f81ec33bf0f13/2/overview"
           },
           {
             "level": 3,
@@ -660,7 +667,7 @@
             "height": 876,
             "columns": 2,
             "rows": 2,
-            "overview": "/quality/studio-dsc07314/158a36e8c88b399e4e1da65d40083f355be616965646bad446dd996616df152f/3/overview"
+            "overview": "/quality/studio-dsc07314/b39201d6c8bf26627c3b04f4ee3cd63e68bc1038b1db68290a0f81ec33bf0f13/3/overview"
           },
           {
             "level": 4,
@@ -668,10 +675,10 @@
             "height": 438,
             "columns": 1,
             "rows": 1,
-            "overview": "/quality/studio-dsc07314/158a36e8c88b399e4e1da65d40083f355be616965646bad446dd996616df152f/4/overview"
+            "overview": "/quality/studio-dsc07314/b39201d6c8bf26627c3b04f4ee3cd63e68bc1038b1db68290a0f81ec33bf0f13/4/overview"
           }
         ],
-        "base": "/quality/studio-dsc07314/158a36e8c88b399e4e1da65d40083f355be616965646bad446dd996616df152f"
+        "base": "/quality/studio-dsc07314/b39201d6c8bf26627c3b04f4ee3cd63e68bc1038b1db68290a0f81ec33bf0f13"
       }
     },
     {
