@@ -116,12 +116,14 @@ export function createCameraModel() {
     const rings=50,segments=96,positions=[],uv=[],indices=[];
     for(let j=0;j<=rings;j++){const y=-45+j/rings*76,[forward,rx]=gripSection(y),rear=-20.5,cz=(forward+rear)/2,rz=(forward-rear)/2;for(let i=0;i<=segments;i++){const a=i/segments*Math.PI*2,cos=Math.cos(a),sin=Math.sin(a),n=3.2;positions.push(-47.5+Math.sign(cos)*Math.pow(Math.abs(cos),2/n)*rx,y,cz+Math.sign(sin)*Math.pow(Math.abs(sin),2/n)*rz);uv.push(i/segments*155/36,(y+45)/36);}}
     for(let j=0;j<rings;j++)for(let i=0;i<segments;i++){const a=j*(segments+1)+i,b=a+segments+1;indices.push(a,b,a+1,b,b+1,a+1);}
-    // Closed end faces prevent seeing daylight through the grip from below.
-    const lowerCentre=positions.length/3;positions.push(-47.5,-45,(35-20.5)/2);uv.push(.5,.5);const upperCentre=positions.length/3;positions.push(-47.5,31,(39-20.5)/2);uv.push(.5,.5);
-    for(let i=0;i<segments;i++){indices.push(lowerCentre,i,i+1);const a=rings*(segments+1)+i;indices.push(upperCentre,a+1,a);}
-    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geometry.setIndex(indices);geometry.computeVertexNormals();geometry.userData.continuousUV=true;return geometry;
+    // Each cap has its own vertices, planar UVs and material. The top is
+    // painted magnesium, the underside rubber; leather remains on the sides.
+    const sideIndexCount=indices.length;
+    function addCap(ringIndex,y,cz,upper){const centre=positions.length/3;positions.push(-47.5,y,cz);uv.push(-47.5/12,cz/12);const edge=positions.length/3;for(let i=0;i<segments;i++){const source=(ringIndex*(segments+1)+i)*3,x=positions[source],z=positions[source+2];positions.push(x,y,z);uv.push(x/12,z/12);}for(let i=0;i<segments;i++){const a=edge+i,b=edge+(i+1)%segments;if(upper)indices.push(centre,b,a);else indices.push(centre,a,b);}}
+    addCap(0,-45,(35-20.5)/2,false);addCap(rings,31,(39-20.5)/2,true);
+    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geometry.setIndex(indices);geometry.addGroup(0,sideIndexCount,0);geometry.addGroup(sideIndexCount,segments*3,2);geometry.addGroup(sideIndexCount+segments*3,segments*3,1);geometry.computeVertexNormals();geometry.userData.continuousUV=true;return geometry;
   }
-  const gripSurface=gripGeometry();resources.geometries.add(gripSurface);const grip=new THREE.Mesh(gripSurface,leather);grip.name='Anatomical hand grip with finger recess';grip.castShadow=grip.receiveShadow=true;root.add(grip);
+  const gripSurface=gripGeometry();resources.geometries.add(gripSurface);const grip=new THREE.Mesh(gripSurface,[leather,body,rubber]);grip.name='Anatomical hand grip with finger recess';grip.castShadow=grip.receiveShadow=true;root.add(grip);
   // The top deck above closes and supports the whole grip shoulder.
   rounded(25,12,4.2,4.2,leather,'Rear thumb rest',[-49,17.5,-25.7],[0,0,-.13]);
   rounded(29,49,2,3.2,leather,'Rear leather panel',[-49,-14,-26]);

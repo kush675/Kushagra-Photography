@@ -6,7 +6,7 @@
     if (started) return;
     started = true;
     for (const [rel, href, as] of [
-      ['modulepreload', 'gear-render.bundle.js?v=3', 'script'],
+      ['modulepreload', 'gear-render.bundle.js?v=4', 'script'],
       ['prefetch', 'gear.html', 'document'],
       ['prefetch', 'gear-leather-relief.png', 'image'],
       ['prefetch', 'gear-leather-roughness.png', 'image'],
