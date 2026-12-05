@@ -555,12 +555,12 @@
       "alt": "A person wrapped in cream cloth looks toward the camera, with an outstretched hand softly blurred in the foreground.",
       "width": 7008,
       "height": 4672,
-      "src": "DSC07289-6e6f1c12a565-1600.jpg",
-      "srcset": "DSC07289-6e6f1c12a565-800.jpg 800w, DSC07289-6e6f1c12a565-1600.jpg 1600w",
-      "full": "/native-assets/DSC07289-6e6f1c12a565.jpg",
+      "src": "DSC07289_2-70a1a8452b83-1600.jpg",
+      "srcset": "DSC07289_2-70a1a8452b83-800.jpg 800w, DSC07289_2-70a1a8452b83-1600.jpg 1600w",
+      "full": "/native-assets/DSC07289_2-70a1a8452b83.jpg",
       "quality": {
         "id": "studio-dsc07289",
-        "revision": "e7e56b5b12dd19a1a81227e7720e9971eabf97abb648a0e1341b95ba08f4cb7f",
+        "revision": "59e7f349adcc70e6e1a52c40487285dcb7de3b62f53271e8993841ae3cf50566",
         "width": 7008,
         "height": 4672,
         "tileSize": 512,
@@ -589,7 +589,7 @@
             "height": 1168,
             "columns": 4,
             "rows": 3,
-            "overview": "/quality/studio-dsc07289/e7e56b5b12dd19a1a81227e7720e9971eabf97abb648a0e1341b95ba08f4cb7f/2/overview"
+            "overview": "/quality/studio-dsc07289/59e7f349adcc70e6e1a52c40487285dcb7de3b62f53271e8993841ae3cf50566/2/overview"
           },
           {
             "level": 3,
@@ -597,7 +597,7 @@
             "height": 584,
             "columns": 2,
             "rows": 2,
-            "overview": "/quality/studio-dsc07289/e7e56b5b12dd19a1a81227e7720e9971eabf97abb648a0e1341b95ba08f4cb7f/3/overview"
+            "overview": "/quality/studio-dsc07289/59e7f349adcc70e6e1a52c40487285dcb7de3b62f53271e8993841ae3cf50566/3/overview"
           },
           {
             "level": 4,
@@ -605,10 +605,10 @@
             "height": 292,
             "columns": 1,
             "rows": 1,
-            "overview": "/quality/studio-dsc07289/e7e56b5b12dd19a1a81227e7720e9971eabf97abb648a0e1341b95ba08f4cb7f/4/overview"
+            "overview": "/quality/studio-dsc07289/59e7f349adcc70e6e1a52c40487285dcb7de3b62f53271e8993841ae3cf50566/4/overview"
           }
         ],
-        "base": "/quality/studio-dsc07289/e7e56b5b12dd19a1a81227e7720e9971eabf97abb648a0e1341b95ba08f4cb7f"
+        "base": "/quality/studio-dsc07289/59e7f349adcc70e6e1a52c40487285dcb7de3b62f53271e8993841ae3cf50566"
       }
     },
     {
