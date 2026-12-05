@@ -5,7 +5,6 @@
     { name:'Portrait', label:'Portrait photography', id:'portraits', description:'People, presence, and the moments in between.' },
     { name:'Studio', label:'Studio photography', id:'studio', description:'Light, expression, and a considered frame.' },
     { name:'Wildlife', label:'Wildlife photography', id:'wildlife', description:'A little closer to the natural world.' },
-    { name:'Macro', label:'Macro photography', id:'macro', description:'Small details. A different perspective.' },
     { name:'Architecture', label:'Architectural photography', id:'architecture', description:'Form, space, and the light between.' }
   ];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

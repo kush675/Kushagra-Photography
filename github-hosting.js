@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const origin = 'https://kushagra-photographic-studies.gangwarkushagra2007.chatgpt.site';
-  const snapshotUrl = new URL('gallery-snapshot.json?v=20261205', document.baseURI).href;
+  const snapshotUrl = new URL('gallery-snapshot.json?v=20261205-2', document.baseURI).href;
   const sourcePhotoId = /^(?:portrait|train|wildlife|study|architecture|studio)-[a-z0-9-]+$/;
 
   function absolute(value, base) {
