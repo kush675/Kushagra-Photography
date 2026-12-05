@@ -1,0 +1,54 @@
+.gear-page { --gear-surface:#eae9e3; --gear-border:#d7d6ce; }
+.gear-page .header nav { font-size:14px; }
+.gear-page .header nav a[aria-current="page"] { color:var(--ink); }
+.gear-page .header nav a[aria-current="page"]::after { content:""; display:block; height:1px; background:currentColor; margin-top:5px; }
+.gear-main { max-width:1800px; margin:auto; padding:30px var(--space) 48px; }
+.gear-intro { display:flex; align-items:end; justify-content:space-between; gap:30px; margin:0 0 26px; }
+.gear-intro h1 { font-size:clamp(48px,5vw,76px); letter-spacing:-.065em; font-weight:500; line-height:1; margin:0; }
+.gear-intro h1 span { color:#a2a19a; }
+.gear-intro >p { font-size:16px; line-height:1.5; margin:0 0 5px; color:var(--muted); }
+.gear-experience { display:grid; grid-template-columns:minmax(190px,.7fr) minmax(0,2.5fr); gap:clamp(24px,4vw,70px); }
+.gear-info { padding:35px 0 0; }
+.gear-eyebrow { font-size:12px; text-transform:uppercase; letter-spacing:1.7px; color:var(--muted); margin:0 0 20px; }
+.gear-info h2 { font-weight:500; letter-spacing:-.055em; line-height:1.06; font-size:clamp(38px,4vw,60px); margin:0 0 22px; }
+.gear-info h2 span { display:block; }
+.gear-type { font-size:14px; line-height:1.8; color:#62625c; margin:0; }
+.gear-invitation { font-size:20px; line-height:1.45; letter-spacing:-.025em; margin:48px 0 26px; }
+.gear-instructions { border-top:1px solid var(--gear-border); padding-top:18px; }
+.gear-instructions p { display:grid; grid-template-columns:48px 1fr; gap:15px; font-size:13px; line-height:1.55; margin:0 0 15px; }
+.gear-instructions strong { font-size:13px; font-weight:500; }
+.gear-instructions span { color:#6a6a62; }
+.gear-keyboard { color:#79796f; line-height:1.6; font-size:12px; margin:22px 0 0; max-width:220px; }
+.gear-viewer { min-width:0; }
+.gear-stage { background:radial-gradient(ellipse at 50% 30%,#f5f4ef 0%,#eae9e3 72%); border:1px solid var(--gear-border); border-radius:22px; height:clamp(360px,calc(100svh - 340px),650px); min-height:360px; position:relative; overflow:hidden; isolation:isolate; }
+#gear-canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; outline-offset:-5px; }
+#gear-canvas:active { cursor:grabbing; }
+#gear-canvas:focus-visible { outline:2px solid #69695f; border-radius:21px; }
+.gear-view-label { position:absolute; top:24px; left:26px; font-size:12px; letter-spacing:.03em; color:#77776c; pointer-events:none; }
+.gear-loading,.gear-error { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px; text-align:center; background:var(--gear-surface); z-index:3; }
+.gear-loading[hidden],.gear-error[hidden] { display:none; }
+.gear-loading-mark { font-size:44px; letter-spacing:-3px; color:#77776e; }
+.gear-loading p { font-size:14px; color:#6a6a62; margin-top:18px; }
+.gear-error h3 { font-size:24px; font-weight:500; margin:0 0 12px; }
+.gear-error p { font-size:16px; line-height:1.6; max-width:360px; color:var(--muted); }
+.gear-error button { padding:12px 20px; border:1px solid #b9b8ad; border-radius:30px; background:transparent; font-size:16px; }
+.gear-toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:18px 0; border-bottom:1px solid var(--gear-border); flex-wrap:wrap; }
+.gear-toolbar button { border:1px solid #c9c8bd; border-radius:30px; padding:10px 15px; background:transparent; font-size:14px; line-height:1.15; color:#4f4f45; transition:background .15s,color .15s; }
+.gear-toolbar button:hover { background:#e3e2da; color:#24241f; }
+.gear-toolbar button[aria-pressed="true"] { background:#30302b; color:#f3f2ee; border-color:#30302b; }
+.gear-presets,.gear-zoom,.gear-view-actions { display:flex; align-items:center; gap:6px; }
+.gear-zoom { gap:8px; }
+.gear-zoom button { width:38px; height:38px; display:grid; place-items:center; font-size:21px; padding:0; }
+#gear-zoom-level { font-size:13px; font-variant-numeric:tabular-nums; min-width:46px; text-align:center; color:#6b6b60; }
+.gear-view-actions button { font-size:13px; }
+.gear-viewer-caption { display:flex; justify-content:space-between; gap:20px; padding-top:14px; }
+.gear-viewer-caption p { margin:0; font-size:12px; line-height:1.5; color:#828275; }
+.gear-viewer-caption #gear-status { text-align:right; }
+.gear-page footer { margin-top:0; }
+.gear-page footer a { font-size:13px; }
+.gear-noscript { position:fixed; z-index:10; inset:auto 20px 20px; margin:0; background:var(--paper); border:1px solid var(--line); padding:18px; font-size:16px; text-align:center; }
+@media(min-width:1600px){.gear-experience{grid-template-columns:minmax(220px,.65fr) minmax(0,2.5fr)}.gear-stage{height:730px}.gear-toolbar button{font-size:16px}}
+@media(max-width:1100px){.gear-experience{grid-template-columns:200px minmax(0,1fr);gap:30px}.gear-stage{height:580px}.gear-toolbar{justify-content:flex-start}.gear-zoom{margin-left:auto}.gear-view-actions{width:100%;justify-content:flex-end}}
+@media(max-width:780px){.gear-main{padding-top:35px;padding-bottom:45px}.gear-intro{margin-bottom:30px;display:block}.gear-intro>p{margin-top:18px;font-size:15px}.gear-experience{display:flex;flex-direction:column;gap:24px}.gear-info{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.gear-eyebrow{grid-column:1/-1;margin-bottom:14px}.gear-info h2{margin:0;font-size:36px}.gear-info h2 span{display:inline}.gear-type{font-size:13px;align-self:center;text-align:right}.gear-invitation,.gear-instructions,.gear-keyboard{display:none}.gear-stage{height:clamp(420px,65vh,650px);min-height:420px}.gear-toolbar{gap:12px}.gear-toolbar button{font-size:14px}.gear-viewer-caption{display:block}.gear-viewer-caption #gear-status{text-align:left;margin-top:5px}.gear-page .header nav{gap:22px;font-size:13px}.gear-view-actions{width:auto;margin-left:auto}}
+@media(max-width:480px){.gear-main{padding-top:30px}.gear-intro h1{font-size:56px}.gear-intro>p{font-size:14px;max-width:250px}.gear-page .header nav{gap:16px;font-size:12px}.gear-info h2{font-size:32px}.gear-stage{height:470px;min-height:380px;border-radius:18px}.gear-view-label{top:20px;left:20px}.gear-presets{gap:4px}.gear-toolbar button{padding:9px 12px;font-size:13px}.gear-zoom{margin-left:0}.gear-zoom button{width:34px;height:34px;padding:0;font-size:20px}.gear-view-actions{margin-left:auto}.gear-viewer-caption p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.gear-toolbar button{transition:none}}

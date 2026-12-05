@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f2ee">
+<title>My Gear — Kushagra</title>
+<meta name="description" content="Explore Kushagra’s Sony α7 V camera in an interactive 3D view. Rotate, change the angle, and look closer.">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="gear.css?v=1">
+<script type="importmap">{"imports":{"three":"./gear-three.module.js"}}</script>
+<script>
+(() => {
+  function showLoadFailure() {
+    const stage = document.getElementById('gear-stage');
+    if (!stage || stage.dataset.ready === 'true' || stage.dataset.ready === 'false') return;
+    document.getElementById('gear-loading').hidden = true;
+    document.getElementById('gear-error').hidden = false;
+    document.getElementById('gear-status').textContent = 'The 3D camera could not load. Reload the view to try again.';
+    stage.setAttribute('aria-busy', 'false');
+    stage.dataset.ready = 'false';
+    document.querySelectorAll('.gear-toolbar button').forEach(button => { button.disabled = true; });
+    document.getElementById('gear-retry').onclick = () => location.reload();
+  }
+  window.addEventListener('error', event => {
+    if (event.target instanceof HTMLScriptElement && event.target.type === 'module') showLoadFailure();
+  }, true);
+  window.addEventListener('DOMContentLoaded', () => setTimeout(showLoadFailure, 20000), { once:true });
+})();
+</script>
+<script type="module" src="gear-viewer.js?v=1"></script>
+</head>
+<body class="gear-page">
+<a class="skip-link" href="#gear-stage">Skip to the camera</a>
+<header class="header">
+  <a class="wordmark" href="./" aria-label="Kushagra, home">K<span aria-hidden="true">.</span></a>
+  <nav aria-label="Main navigation">
+    <a href="gear.html" aria-current="page">My Gear</a>
+    <a href="./#work">Work</a>
+    <a href="./#about">About</a>
+    <a href="https://www.instagram.com/notsokushagra/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @notsokushagra (opens in new tab)">Instagram</a>
+  </nav>
+</header>
+<main id="top" class="gear-main">
+  <div class="gear-intro">
+    <h1>My Gear<span>.</span></h1>
+    <p>A closer look at the camera behind my photographs.</p>
+  </div>
+  <section class="gear-experience" aria-labelledby="camera-name">
+    <div class="gear-info">
+      <p class="gear-eyebrow">My camera</p>
+      <h2 id="camera-name">Sony <span>α7 V</span></h2>
+      <p class="gear-type">Full-frame mirrorless<br>Camera body · Sony E-mount</p>
+      <p class="gear-invitation">Turn it around.<br>Get a little closer.</p>
+      <div class="gear-instructions" id="gear-help">
+        <p><strong>Rotate</strong><span>Drag with your mouse or one finger.</span></p>
+        <p><strong>Zoom</strong><span>Scroll, pinch, or use the + and − buttons.</span></p>
+        <p><strong>Move</strong><span>Right-drag, or drag with two fingers.</span></p>
+      </div>
+      <p class="gear-keyboard">Keyboard: arrows rotate, + / − zoom, 0 resets.</p>
+    </div>
+    <div class="gear-viewer">
+      <div class="gear-stage" id="gear-stage" role="region" aria-label="Interactive 3D camera" aria-describedby="gear-help" aria-busy="true" data-view="three-quarter">
+        <canvas id="gear-canvas" tabindex="0" aria-label="Sony α7 V 3D model. Drag to rotate, scroll to zoom, or use arrow keys. Press 0 to reset."></canvas>
+        <div id="gear-loading" class="gear-loading"><span class="gear-loading-mark" aria-hidden="true">K.</span><p>Preparing your camera view…</p></div>
+        <div id="gear-error" class="gear-error" hidden><h3>The 3D view couldn’t start.</h3><p>Try reloading this page, or open it in a browser with 3D graphics enabled.</p><button id="gear-retry" type="button">Reload view</button></div>
+        <div class="gear-view-label" aria-hidden="true">Explore in 3D</div>
+      </div>
+      <div class="gear-toolbar" aria-label="Camera viewer controls">
+        <div class="gear-presets" role="group" aria-label="Camera angles">
+          <button type="button" data-view="front" aria-pressed="false">Front</button>
+          <button type="button" data-view="back" aria-pressed="false">Back</button>
+          <button type="button" data-view="top" aria-pressed="false">Top</button>
+          <button type="button" data-view="bottom" aria-pressed="false">Bottom</button>
+        </div>
+        <div class="gear-zoom" role="group" aria-label="Zoom controls">
+          <button id="gear-minus" type="button" aria-label="Zoom out">−</button>
+          <output id="gear-zoom-level" aria-live="off">100%</output>
+          <button id="gear-plus" type="button" aria-label="Zoom in">+</button>
+        </div>
+        <div class="gear-view-actions">
+          <button id="gear-auto" type="button" aria-pressed="false">Auto rotate</button>
+          <button id="gear-reset" type="button">Reset view</button>
+        </div>
+      </div>
+      <div class="gear-viewer-caption"><p>Detailed reconstruction from reference photographs.</p><p id="gear-status" role="status" aria-live="polite">Loading 3D camera…</p></div>
+    </div>
+  </section>
+</main>
+<footer><p>© <span id="year">2026</span> Kushagra</p><span>Photography & Communication Design</span><a href="./#work">Back to photographs</a></footer>
+<noscript><p class="gear-noscript">Enable JavaScript to explore the interactive 3D camera.</p></noscript>
+</body>
+</html>
