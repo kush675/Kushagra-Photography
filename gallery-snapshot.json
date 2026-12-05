@@ -1,0 +1,1053 @@
+{
+  "version": 1,
+  "photos": [
+    {
+      "id": "portrait-01",
+      "title": "Light & presence",
+      "category": "Portrait",
+      "alt": "A close portrait with soft warm light falling across one side of the face against a muted green background.",
+      "width": 4672,
+      "height": 7008,
+      "src": "DSC03310-2-2400.jpg",
+      "srcset": "DSC03310-2-1200.jpg 800w, DSC03310-2-2400.jpg 1600w",
+      "full": "/native-assets/DSC03310-2.jpg",
+      "quality": {
+        "id": "portrait-01",
+        "revision": "d737e52209a682ecf95539e4c963518105b5abc03ceea637c64ceb42bb0eadc6",
+        "width": 4672,
+        "height": 7008,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 8,
+        "levels": [
+          {
+            "level": 0,
+            "width": 4672,
+            "height": 7008,
+            "columns": 10,
+            "rows": 14,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 2336,
+            "height": 3504,
+            "columns": 5,
+            "rows": 7,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1168,
+            "height": 1752,
+            "columns": 3,
+            "rows": 4,
+            "overview": "/quality/portrait-01/d737e52209a682ecf95539e4c963518105b5abc03ceea637c64ceb42bb0eadc6/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 584,
+            "height": 876,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/portrait-01/d737e52209a682ecf95539e4c963518105b5abc03ceea637c64ceb42bb0eadc6/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 292,
+            "height": 438,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/portrait-01/d737e52209a682ecf95539e4c963518105b5abc03ceea637c64ceb42bb0eadc6/4/overview"
+          }
+        ],
+        "base": "/quality/portrait-01/d737e52209a682ecf95539e4c963518105b5abc03ceea637c64ceb42bb0eadc6"
+      }
+    },
+    {
+      "id": "portrait-02",
+      "title": "The quiet mirror",
+      "category": "Portrait",
+      "alt": "A portrait of a person looking into a small red handheld mirror, with soft side lighting and a muted green background.",
+      "width": 9344,
+      "height": 14016,
+      "src": "IMG_0497-2400.jpg",
+      "srcset": "IMG_0497-1200.jpg 800w, IMG_0497-2400.jpg 1600w",
+      "full": {
+        "parts": [
+          "/native-assets/IMG_0497.JPG.part01.bin",
+          "/native-assets/IMG_0497.JPG.part02.bin",
+          "/native-assets/IMG_0497.JPG.part03.bin"
+        ],
+        "type": "image/jpeg",
+        "filename": "IMG_0497.JPG"
+      },
+      "quality": {
+        "id": "portrait-02",
+        "revision": "7fdcc2abee4ca2b59e468b60871b278d43fb3d3d03239eabae4bf07bc1ef067a",
+        "width": 9344,
+        "height": 14016,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 8,
+        "levels": [
+          {
+            "level": 0,
+            "width": 9344,
+            "height": 14016,
+            "columns": 19,
+            "rows": 28,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 4672,
+            "height": 7008,
+            "columns": 10,
+            "rows": 14,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 2336,
+            "height": 3504,
+            "columns": 5,
+            "rows": 7,
+            "overview": null
+          },
+          {
+            "level": 3,
+            "width": 1168,
+            "height": 1752,
+            "columns": 3,
+            "rows": 4,
+            "overview": "/quality/portrait-02/7fdcc2abee4ca2b59e468b60871b278d43fb3d3d03239eabae4bf07bc1ef067a/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 584,
+            "height": 876,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/portrait-02/7fdcc2abee4ca2b59e468b60871b278d43fb3d3d03239eabae4bf07bc1ef067a/4/overview"
+          },
+          {
+            "level": 5,
+            "width": 292,
+            "height": 438,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/portrait-02/7fdcc2abee4ca2b59e468b60871b278d43fb3d3d03239eabae4bf07bc1ef067a/5/overview"
+          }
+        ],
+        "base": "/quality/portrait-02/7fdcc2abee4ca2b59e468b60871b278d43fb3d3d03239eabae4bf07bc1ef067a"
+      }
+    },
+    {
+      "id": "study-06",
+      "title": "Small wonders",
+      "category": "Macro",
+      "alt": "Small orange flower clusters and dew-covered green leaves in soft natural light.",
+      "width": 4672,
+      "height": 7008,
+      "src": "DSC02194-2400.jpg",
+      "srcset": "DSC02194-1200.jpg 800w, DSC02194-2400.jpg 1600w",
+      "full": {
+        "parts": [
+          "/native-assets/DSC02194-16bit.png.part01.bin",
+          "/native-assets/DSC02194-16bit.png.part02.bin",
+          "/native-assets/DSC02194-16bit.png.part03.bin",
+          "/native-assets/DSC02194-16bit.png.part04.bin"
+        ],
+        "type": "image/png",
+        "filename": "DSC02194-16bit.png"
+      },
+      "quality": {
+        "id": "study-06",
+        "revision": "6ce6828b04f634ce4a98c3f7b67205c3faa1cfc0e40bfa936136db77140bbbba",
+        "width": 4672,
+        "height": 7008,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 16,
+        "levels": [
+          {
+            "level": 0,
+            "width": 4672,
+            "height": 7008,
+            "columns": 10,
+            "rows": 14,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 2336,
+            "height": 3504,
+            "columns": 5,
+            "rows": 7,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1168,
+            "height": 1752,
+            "columns": 3,
+            "rows": 4,
+            "overview": "/quality/study-06/6ce6828b04f634ce4a98c3f7b67205c3faa1cfc0e40bfa936136db77140bbbba/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 584,
+            "height": 876,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/study-06/6ce6828b04f634ce4a98c3f7b67205c3faa1cfc0e40bfa936136db77140bbbba/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 292,
+            "height": 438,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/study-06/6ce6828b04f634ce4a98c3f7b67205c3faa1cfc0e40bfa936136db77140bbbba/4/overview"
+          }
+        ],
+        "base": "/quality/study-06/6ce6828b04f634ce4a98c3f7b67205c3faa1cfc0e40bfa936136db77140bbbba"
+      }
+    },
+    {
+      "id": "train-dsc03344",
+      "title": "Among passengers",
+      "category": "Portrait",
+      "alt": "A bearded man dressed in white seated among other passengers inside a train carriage.",
+      "width": 7008,
+      "height": 4672,
+      "src": "DSC03344-1600.jpg",
+      "srcset": "DSC03344-800.jpg 800w, DSC03344-1600.jpg 1600w",
+      "full": {
+        "parts": [
+          "/native-assets/DSC03344-16bit.png.part01.bin",
+          "/native-assets/DSC03344-16bit.png.part02.bin",
+          "/native-assets/DSC03344-16bit.png.part03.bin",
+          "/native-assets/DSC03344-16bit.png.part04.bin"
+        ],
+        "type": "image/png",
+        "filename": "DSC03344-16bit.png"
+      },
+      "quality": {
+        "id": "train-dsc03344",
+        "revision": "a2237b7e997b42196cd02328d837ceca49991b9250913e2edd71e180e8344e10",
+        "width": 7008,
+        "height": 4672,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 16,
+        "levels": [
+          {
+            "level": 0,
+            "width": 7008,
+            "height": 4672,
+            "columns": 14,
+            "rows": 10,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 3504,
+            "height": 2336,
+            "columns": 7,
+            "rows": 5,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1752,
+            "height": 1168,
+            "columns": 4,
+            "rows": 3,
+            "overview": "/quality/train-dsc03344/a2237b7e997b42196cd02328d837ceca49991b9250913e2edd71e180e8344e10/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 876,
+            "height": 584,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/train-dsc03344/a2237b7e997b42196cd02328d837ceca49991b9250913e2edd71e180e8344e10/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 438,
+            "height": 292,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/train-dsc03344/a2237b7e997b42196cd02328d837ceca49991b9250913e2edd71e180e8344e10/4/overview"
+          }
+        ],
+        "base": "/quality/train-dsc03344/a2237b7e997b42196cd02328d837ceca49991b9250913e2edd71e180e8344e10"
+      }
+    },
+    {
+      "id": "train-dsc03368",
+      "title": "A quiet smile",
+      "category": "Portrait",
+      "alt": "A seated man in a green knitted vest smiling inside a train carriage, with window light behind him.",
+      "width": 4672,
+      "height": 7008,
+      "src": "DSC03368-1600.jpg",
+      "srcset": "DSC03368-800.jpg 800w, DSC03368-1600.jpg 1600w",
+      "full": {
+        "parts": [
+          "/native-assets/DSC03368-16bit.png.part01.bin",
+          "/native-assets/DSC03368-16bit.png.part02.bin",
+          "/native-assets/DSC03368-16bit.png.part03.bin",
+          "/native-assets/DSC03368-16bit.png.part04.bin"
+        ],
+        "type": "image/png",
+        "filename": "DSC03368-16bit.png"
+      },
+      "quality": {
+        "id": "train-dsc03368",
+        "revision": "279f7d45653e850063a6e7df290af3ba6d5de7e80ce9c9ca5ad2a499996d5756",
+        "width": 4672,
+        "height": 7008,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 16,
+        "levels": [
+          {
+            "level": 0,
+            "width": 4672,
+            "height": 7008,
+            "columns": 10,
+            "rows": 14,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 2336,
+            "height": 3504,
+            "columns": 5,
+            "rows": 7,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1168,
+            "height": 1752,
+            "columns": 3,
+            "rows": 4,
+            "overview": "/quality/train-dsc03368/279f7d45653e850063a6e7df290af3ba6d5de7e80ce9c9ca5ad2a499996d5756/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 584,
+            "height": 876,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/train-dsc03368/279f7d45653e850063a6e7df290af3ba6d5de7e80ce9c9ca5ad2a499996d5756/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 292,
+            "height": 438,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/train-dsc03368/279f7d45653e850063a6e7df290af3ba6d5de7e80ce9c9ca5ad2a499996d5756/4/overview"
+          }
+        ],
+        "base": "/quality/train-dsc03368/279f7d45653e850063a6e7df290af3ba6d5de7e80ce9c9ca5ad2a499996d5756"
+      }
+    },
+    {
+      "id": "train-dsc03379",
+      "title": "Shared sunlight",
+      "category": "Portrait",
+      "alt": "Two men seated together inside a train carriage, one smiling and warm sunlight falling across the other's face.",
+      "width": 4672,
+      "height": 7008,
+      "src": "DSC03379-1600.jpg",
+      "srcset": "DSC03379-800.jpg 800w, DSC03379-1600.jpg 1600w",
+      "full": {
+        "parts": [
+          "/native-assets/DSC03379-16bit.png.part01.bin",
+          "/native-assets/DSC03379-16bit.png.part02.bin",
+          "/native-assets/DSC03379-16bit.png.part03.bin",
+          "/native-assets/DSC03379-16bit.png.part04.bin"
+        ],
+        "type": "image/png",
+        "filename": "DSC03379-16bit.png"
+      },
+      "quality": {
+        "id": "train-dsc03379",
+        "revision": "846afdb37438272b5d3c788bf6258747b27d54d353deac32bf68ad98fd4654de",
+        "width": 4672,
+        "height": 7008,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 16,
+        "levels": [
+          {
+            "level": 0,
+            "width": 4672,
+            "height": 7008,
+            "columns": 10,
+            "rows": 14,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 2336,
+            "height": 3504,
+            "columns": 5,
+            "rows": 7,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1168,
+            "height": 1752,
+            "columns": 3,
+            "rows": 4,
+            "overview": "/quality/train-dsc03379/846afdb37438272b5d3c788bf6258747b27d54d353deac32bf68ad98fd4654de/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 584,
+            "height": 876,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/train-dsc03379/846afdb37438272b5d3c788bf6258747b27d54d353deac32bf68ad98fd4654de/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 292,
+            "height": 438,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/train-dsc03379/846afdb37438272b5d3c788bf6258747b27d54d353deac32bf68ad98fd4654de/4/overview"
+          }
+        ],
+        "base": "/quality/train-dsc03379/846afdb37438272b5d3c788bf6258747b27d54d353deac32bf68ad98fd4654de"
+      }
+    },
+    {
+      "id": "train-dsc03454",
+      "title": "Across the aisle",
+      "category": "Portrait",
+      "alt": "A man in a pale checked shirt seated among passengers inside a sunlit train carriage, looking across the aisle.",
+      "width": 4672,
+      "height": 7008,
+      "src": "DSC03454-1600.jpg",
+      "srcset": "DSC03454-800.jpg 800w, DSC03454-1600.jpg 1600w",
+      "full": {
+        "parts": [
+          "/native-assets/DSC03454-16bit.png.part01.bin",
+          "/native-assets/DSC03454-16bit.png.part02.bin",
+          "/native-assets/DSC03454-16bit.png.part03.bin",
+          "/native-assets/DSC03454-16bit.png.part04.bin"
+        ],
+        "type": "image/png",
+        "filename": "DSC03454-16bit.png"
+      },
+      "quality": {
+        "id": "train-dsc03454",
+        "revision": "f0054a147b1af6ffa9169660cac9da90836ec33c81a79507d5f218fb35fd5cca",
+        "width": 4672,
+        "height": 7008,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 16,
+        "levels": [
+          {
+            "level": 0,
+            "width": 4672,
+            "height": 7008,
+            "columns": 10,
+            "rows": 14,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 2336,
+            "height": 3504,
+            "columns": 5,
+            "rows": 7,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1168,
+            "height": 1752,
+            "columns": 3,
+            "rows": 4,
+            "overview": "/quality/train-dsc03454/f0054a147b1af6ffa9169660cac9da90836ec33c81a79507d5f218fb35fd5cca/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 584,
+            "height": 876,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/train-dsc03454/f0054a147b1af6ffa9169660cac9da90836ec33c81a79507d5f218fb35fd5cca/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 292,
+            "height": 438,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/train-dsc03454/f0054a147b1af6ffa9169660cac9da90836ec33c81a79507d5f218fb35fd5cca/4/overview"
+          }
+        ],
+        "base": "/quality/train-dsc03454/f0054a147b1af6ffa9169660cac9da90836ec33c81a79507d5f218fb35fd5cca"
+      }
+    },
+    {
+      "id": "studio-dsc06924",
+      "title": "Studio study I",
+      "category": "Studio",
+      "alt": "A seated model wearing dark sunglasses and a fur-trimmed brown jacket against a pale studio backdrop.",
+      "width": 4672,
+      "height": 7008,
+      "src": "DSC06924-a954cfa312f8-1600.jpg",
+      "srcset": "DSC06924-a954cfa312f8-800.jpg 800w, DSC06924-a954cfa312f8-1600.jpg 1600w",
+      "full": "/native-assets/DSC06924-a954cfa312f8.jpg",
+      "quality": {
+        "id": "studio-dsc06924",
+        "revision": "c60893bf6855c28015f26c96c2f270887ddd7481a53a2513f01b182d089aa41e",
+        "width": 4672,
+        "height": 7008,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 8,
+        "levels": [
+          {
+            "level": 0,
+            "width": 4672,
+            "height": 7008,
+            "columns": 10,
+            "rows": 14,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 2336,
+            "height": 3504,
+            "columns": 5,
+            "rows": 7,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1168,
+            "height": 1752,
+            "columns": 3,
+            "rows": 4,
+            "overview": "/quality/studio-dsc06924/c60893bf6855c28015f26c96c2f270887ddd7481a53a2513f01b182d089aa41e/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 584,
+            "height": 876,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/studio-dsc06924/c60893bf6855c28015f26c96c2f270887ddd7481a53a2513f01b182d089aa41e/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 292,
+            "height": 438,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/studio-dsc06924/c60893bf6855c28015f26c96c2f270887ddd7481a53a2513f01b182d089aa41e/4/overview"
+          }
+        ],
+        "base": "/quality/studio-dsc06924/c60893bf6855c28015f26c96c2f270887ddd7481a53a2513f01b182d089aa41e"
+      }
+    },
+    {
+      "id": "studio-dsc07010",
+      "title": "Studio study II",
+      "category": "Studio",
+      "alt": "A standing model in a red headscarf and a floral lace-up outfit, lit against a dark studio backdrop.",
+      "width": 4672,
+      "height": 7008,
+      "src": "DSC07010-5ec7dbed4d15-1600.jpg",
+      "srcset": "DSC07010-5ec7dbed4d15-800.jpg 800w, DSC07010-5ec7dbed4d15-1600.jpg 1600w",
+      "full": "/native-assets/DSC07010-5ec7dbed4d15.jpg",
+      "quality": {
+        "id": "studio-dsc07010",
+        "revision": "9a93ec11d4577de34236b7109972536fd7bc3225d51cfd6871fa9ff937ba58d9",
+        "width": 4672,
+        "height": 7008,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 8,
+        "levels": [
+          {
+            "level": 0,
+            "width": 4672,
+            "height": 7008,
+            "columns": 10,
+            "rows": 14,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 2336,
+            "height": 3504,
+            "columns": 5,
+            "rows": 7,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1168,
+            "height": 1752,
+            "columns": 3,
+            "rows": 4,
+            "overview": "/quality/studio-dsc07010/9a93ec11d4577de34236b7109972536fd7bc3225d51cfd6871fa9ff937ba58d9/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 584,
+            "height": 876,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/studio-dsc07010/9a93ec11d4577de34236b7109972536fd7bc3225d51cfd6871fa9ff937ba58d9/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 292,
+            "height": 438,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/studio-dsc07010/9a93ec11d4577de34236b7109972536fd7bc3225d51cfd6871fa9ff937ba58d9/4/overview"
+          }
+        ],
+        "base": "/quality/studio-dsc07010/9a93ec11d4577de34236b7109972536fd7bc3225d51cfd6871fa9ff937ba58d9"
+      }
+    },
+    {
+      "id": "studio-dsc07014",
+      "title": "Studio study III",
+      "category": "Studio",
+      "alt": "A model lifting olive-green sleeves above her head, wearing a red headscarf and a floral outfit against a dark studio backdrop.",
+      "width": 7008,
+      "height": 4672,
+      "src": "DSC07014-f2f2f22ce3c3-1600.jpg",
+      "srcset": "DSC07014-f2f2f22ce3c3-800.jpg 800w, DSC07014-f2f2f22ce3c3-1600.jpg 1600w",
+      "full": {
+        "parts": [
+          "/native-assets/DSC07014-f2f2f22ce3c3.jpg.part01.bin",
+          "/native-assets/DSC07014-f2f2f22ce3c3.jpg.part02.bin"
+        ],
+        "type": "image/jpeg",
+        "filename": "DSC07014-f2f2f22ce3c3.jpg"
+      },
+      "quality": {
+        "id": "studio-dsc07014",
+        "revision": "7e0e0000cb14cb8df8eb662de30a894a57da1c651ef87ee7aa79df5323a9354b",
+        "width": 7008,
+        "height": 4672,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 8,
+        "levels": [
+          {
+            "level": 0,
+            "width": 7008,
+            "height": 4672,
+            "columns": 14,
+            "rows": 10,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 3504,
+            "height": 2336,
+            "columns": 7,
+            "rows": 5,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1752,
+            "height": 1168,
+            "columns": 4,
+            "rows": 3,
+            "overview": "/quality/studio-dsc07014/7e0e0000cb14cb8df8eb662de30a894a57da1c651ef87ee7aa79df5323a9354b/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 876,
+            "height": 584,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/studio-dsc07014/7e0e0000cb14cb8df8eb662de30a894a57da1c651ef87ee7aa79df5323a9354b/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 438,
+            "height": 292,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/studio-dsc07014/7e0e0000cb14cb8df8eb662de30a894a57da1c651ef87ee7aa79df5323a9354b/4/overview"
+          }
+        ],
+        "base": "/quality/studio-dsc07014/7e0e0000cb14cb8df8eb662de30a894a57da1c651ef87ee7aa79df5323a9354b"
+      }
+    },
+    {
+      "id": "wildlife-dsc03503",
+      "title": "A quiet lookout",
+      "category": "Wildlife",
+      "alt": "A monkey perched on an enclosure sign beneath trees, looking across a sunlit green space.",
+      "width": 4672,
+      "height": 7008,
+      "src": "DSC03503-1600.jpg",
+      "srcset": "DSC03503-800.jpg 800w, DSC03503-1600.jpg 1600w",
+      "full": {
+        "parts": [
+          "/native-assets/DSC03503-16bit.png.part01.bin",
+          "/native-assets/DSC03503-16bit.png.part02.bin",
+          "/native-assets/DSC03503-16bit.png.part03.bin",
+          "/native-assets/DSC03503-16bit.png.part04.bin"
+        ],
+        "type": "image/png",
+        "filename": "DSC03503-16bit.png"
+      },
+      "quality": {
+        "id": "wildlife-dsc03503",
+        "revision": "a244c164fc56229c65e8557ed87bf6435ce850c4c7d0e6e8bb5971e10548ef9c",
+        "width": 4672,
+        "height": 7008,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 16,
+        "levels": [
+          {
+            "level": 0,
+            "width": 4672,
+            "height": 7008,
+            "columns": 10,
+            "rows": 14,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 2336,
+            "height": 3504,
+            "columns": 5,
+            "rows": 7,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1168,
+            "height": 1752,
+            "columns": 3,
+            "rows": 4,
+            "overview": "/quality/wildlife-dsc03503/a244c164fc56229c65e8557ed87bf6435ce850c4c7d0e6e8bb5971e10548ef9c/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 584,
+            "height": 876,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/wildlife-dsc03503/a244c164fc56229c65e8557ed87bf6435ce850c4c7d0e6e8bb5971e10548ef9c/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 292,
+            "height": 438,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/wildlife-dsc03503/a244c164fc56229c65e8557ed87bf6435ce850c4c7d0e6e8bb5971e10548ef9c/4/overview"
+          }
+        ],
+        "base": "/quality/wildlife-dsc03503/a244c164fc56229c65e8557ed87bf6435ce850c4c7d0e6e8bb5971e10548ef9c"
+      }
+    },
+    {
+      "id": "wildlife-dsc03621",
+      "title": "Still in the sun",
+      "category": "Wildlife",
+      "alt": "Two crocodiles resting on sandy ground in dappled sunlight, with their textured scales and long tails filling the frame.",
+      "width": 4565,
+      "height": 2133,
+      "src": "DSC03621-e468c3f7bdfe-1600.jpg",
+      "srcset": "DSC03621-e468c3f7bdfe-800.jpg 800w, DSC03621-e468c3f7bdfe-1600.jpg 1600w",
+      "full": "/native-assets/DSC03621-e468c3f7bdfe.jpg",
+      "quality": {
+        "id": "wildlife-dsc03621",
+        "revision": "13e0bb760e3e39dfcb708cfa4077aaab6c764e6ca1b061026b2ba04b9ec50b3e",
+        "width": 4565,
+        "height": 2133,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 8,
+        "levels": [
+          {
+            "level": 0,
+            "width": 4565,
+            "height": 2133,
+            "columns": 9,
+            "rows": 5,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 2283,
+            "height": 1067,
+            "columns": 5,
+            "rows": 3,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1142,
+            "height": 534,
+            "columns": 3,
+            "rows": 2,
+            "overview": "/quality/wildlife-dsc03621/13e0bb760e3e39dfcb708cfa4077aaab6c764e6ca1b061026b2ba04b9ec50b3e/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 571,
+            "height": 267,
+            "columns": 2,
+            "rows": 1,
+            "overview": "/quality/wildlife-dsc03621/13e0bb760e3e39dfcb708cfa4077aaab6c764e6ca1b061026b2ba04b9ec50b3e/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 286,
+            "height": 134,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/wildlife-dsc03621/13e0bb760e3e39dfcb708cfa4077aaab6c764e6ca1b061026b2ba04b9ec50b3e/4/overview"
+          }
+        ],
+        "base": "/quality/wildlife-dsc03621/13e0bb760e3e39dfcb708cfa4077aaab6c764e6ca1b061026b2ba04b9ec50b3e"
+      }
+    },
+    {
+      "id": "wildlife-dsc03776",
+      "title": "Two gentle giants",
+      "category": "Wildlife",
+      "alt": "Two elephants standing in a grassy enclosure beside a curved shelter, with trees in the background.",
+      "width": 7008,
+      "height": 4672,
+      "src": "DSC03776-1600.jpg",
+      "srcset": "DSC03776-800.jpg 800w, DSC03776-1600.jpg 1600w",
+      "full": {
+        "parts": [
+          "/native-assets/DSC03776-16bit.png.part01.bin",
+          "/native-assets/DSC03776-16bit.png.part02.bin",
+          "/native-assets/DSC03776-16bit.png.part03.bin",
+          "/native-assets/DSC03776-16bit.png.part04.bin"
+        ],
+        "type": "image/png",
+        "filename": "DSC03776-16bit.png"
+      },
+      "quality": {
+        "id": "wildlife-dsc03776",
+        "revision": "5ba60f9734a5d052372bba6a48a7bed3af92796f55cd5010623de7a069221bee",
+        "width": 7008,
+        "height": 4672,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 16,
+        "levels": [
+          {
+            "level": 0,
+            "width": 7008,
+            "height": 4672,
+            "columns": 14,
+            "rows": 10,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 3504,
+            "height": 2336,
+            "columns": 7,
+            "rows": 5,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1752,
+            "height": 1168,
+            "columns": 4,
+            "rows": 3,
+            "overview": "/quality/wildlife-dsc03776/5ba60f9734a5d052372bba6a48a7bed3af92796f55cd5010623de7a069221bee/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 876,
+            "height": 584,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/wildlife-dsc03776/5ba60f9734a5d052372bba6a48a7bed3af92796f55cd5010623de7a069221bee/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 438,
+            "height": 292,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/wildlife-dsc03776/5ba60f9734a5d052372bba6a48a7bed3af92796f55cd5010623de7a069221bee/4/overview"
+          }
+        ],
+        "base": "/quality/wildlife-dsc03776/5ba60f9734a5d052372bba6a48a7bed3af92796f55cd5010623de7a069221bee"
+      }
+    },
+    {
+      "id": "wildlife-dsc03826",
+      "title": "A glimpse of the tiger",
+      "category": "Wildlife",
+      "alt": "Visitors watching a white tiger walking through a sunlit enclosure, with people softly out of focus in the foreground.",
+      "width": 7008,
+      "height": 4672,
+      "src": "DSC03826-1600.jpg",
+      "srcset": "DSC03826-800.jpg 800w, DSC03826-1600.jpg 1600w",
+      "full": {
+        "parts": [
+          "/native-assets/DSC03826-16bit.png.part01.bin",
+          "/native-assets/DSC03826-16bit.png.part02.bin",
+          "/native-assets/DSC03826-16bit.png.part03.bin",
+          "/native-assets/DSC03826-16bit.png.part04.bin"
+        ],
+        "type": "image/png",
+        "filename": "DSC03826-16bit.png"
+      },
+      "quality": {
+        "id": "wildlife-dsc03826",
+        "revision": "0b4b71fbfd5fd3de90575a9d49e4bbad3c9c3c19b76019a0e6b60b85e6ab9db0",
+        "width": 7008,
+        "height": 4672,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 16,
+        "levels": [
+          {
+            "level": 0,
+            "width": 7008,
+            "height": 4672,
+            "columns": 14,
+            "rows": 10,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 3504,
+            "height": 2336,
+            "columns": 7,
+            "rows": 5,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1752,
+            "height": 1168,
+            "columns": 4,
+            "rows": 3,
+            "overview": "/quality/wildlife-dsc03826/0b4b71fbfd5fd3de90575a9d49e4bbad3c9c3c19b76019a0e6b60b85e6ab9db0/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 876,
+            "height": 584,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/wildlife-dsc03826/0b4b71fbfd5fd3de90575a9d49e4bbad3c9c3c19b76019a0e6b60b85e6ab9db0/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 438,
+            "height": 292,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/wildlife-dsc03826/0b4b71fbfd5fd3de90575a9d49e4bbad3c9c3c19b76019a0e6b60b85e6ab9db0/4/overview"
+          }
+        ],
+        "base": "/quality/wildlife-dsc03826/0b4b71fbfd5fd3de90575a9d49e4bbad3c9c3c19b76019a0e6b60b85e6ab9db0"
+      }
+    },
+    {
+      "id": "architecture-dsc04359",
+      "title": "Through the arches",
+      "category": "Architecture",
+      "alt": "A long corridor of repeating brick arches with bands of sunlight leading to a green courtyard.",
+      "width": 4672,
+      "height": 7008,
+      "src": "DSC04359-1600.jpg",
+      "srcset": "DSC04359-800.jpg 800w, DSC04359-1600.jpg 1600w",
+      "full": {
+        "parts": [
+          "/native-assets/DSC04359-16bit.png.part01.bin",
+          "/native-assets/DSC04359-16bit.png.part02.bin",
+          "/native-assets/DSC04359-16bit.png.part03.bin"
+        ],
+        "type": "image/png",
+        "filename": "DSC04359-16bit.png"
+      },
+      "quality": {
+        "id": "architecture-dsc04359",
+        "revision": "b81343ab626eba6ca01718fa0dc259ef70a26fbb94ae383f69c806a9666ab1ae",
+        "width": 4672,
+        "height": 7008,
+        "tileSize": 512,
+        "overlap": 1,
+        "depth": 16,
+        "levels": [
+          {
+            "level": 0,
+            "width": 4672,
+            "height": 7008,
+            "columns": 10,
+            "rows": 14,
+            "overview": null
+          },
+          {
+            "level": 1,
+            "width": 2336,
+            "height": 3504,
+            "columns": 5,
+            "rows": 7,
+            "overview": null
+          },
+          {
+            "level": 2,
+            "width": 1168,
+            "height": 1752,
+            "columns": 3,
+            "rows": 4,
+            "overview": "/quality/architecture-dsc04359/b81343ab626eba6ca01718fa0dc259ef70a26fbb94ae383f69c806a9666ab1ae/2/overview"
+          },
+          {
+            "level": 3,
+            "width": 584,
+            "height": 876,
+            "columns": 2,
+            "rows": 2,
+            "overview": "/quality/architecture-dsc04359/b81343ab626eba6ca01718fa0dc259ef70a26fbb94ae383f69c806a9666ab1ae/3/overview"
+          },
+          {
+            "level": 4,
+            "width": 292,
+            "height": 438,
+            "columns": 1,
+            "rows": 1,
+            "overview": "/quality/architecture-dsc04359/b81343ab626eba6ca01718fa0dc259ef70a26fbb94ae383f69c806a9666ab1ae/4/overview"
+          }
+        ],
+        "base": "/quality/architecture-dsc04359/b81343ab626eba6ca01718fa0dc259ef70a26fbb94ae383f69c806a9666ab1ae"
+      }
+    }
+  ]
+}

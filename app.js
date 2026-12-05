@@ -3,6 +3,7 @@
   const gallery = document.getElementById('gallery');
   const categories = [
     { name:'Portrait', label:'Portrait photography', id:'portraits', description:'People, presence, and the moments in between.' },
+    { name:'Studio', label:'Studio photography', id:'studio', description:'Light, expression, and a considered frame.' },
     { name:'Wildlife', label:'Wildlife photography', id:'wildlife', description:'A little closer to the natural world.' },
     { name:'Macro', label:'Macro photography', id:'macro', description:'Small details. A different perspective.' },
     { name:'Architecture', label:'Architectural photography', id:'architecture', description:'Form, space, and the light between.' }
@@ -34,11 +35,7 @@
   async function loadCollection() {
     gallery.setAttribute('aria-busy','true');
     try {
-      const response=await fetch(window.PortfolioHosting.origin+'/api/photos',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)});
-      if(!response.ok) throw new Error();
-      const data=await response.json();
-      if(!Array.isArray(data.photos)) throw new Error();
-      const hostedPhotos=data.photos.map(window.PortfolioHosting.photo);
+      const hostedPhotos=await window.PortfolioHosting.loadPhotos();
       const photos=categories.flatMap(category=>hostedPhotos.filter(photo=>photo.category===category.name));
       gallery.replaceChildren();
       let index=0;
