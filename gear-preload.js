@@ -6,7 +6,7 @@
     if (started) return;
     started = true;
     for (const [rel, href, as] of [
-      ['modulepreload', 'gear-render.bundle.js?v=5', 'script'],
+      ['modulepreload', 'gear-render.bundle.js?v=6', 'script'],
       ['prefetch', 'gear.html', 'document'],
       ['prefetch', 'gear-sensor-film.png', 'image']
     ]) {
@@ -17,7 +17,7 @@
       hint.fetchPriority = 'low';
       document.head.append(hint);
     }
-    for (const name of ['sony-a7v-tripo.glb','gear-measurements.json']) {
+    for (const name of ['sony-a7v-startup.glb','gear-measurements.json','sony-a7v-tripo.glb']) {
       fetch(new URL(name,document.baseURI),{cache:'force-cache',priority:'low'})
         .then(response=>response.ok?response.arrayBuffer():undefined).catch(()=>{});
     }

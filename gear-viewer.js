@@ -41,6 +41,7 @@ function announce(message) { status.textContent = message; }
 
 function markDetailedFrame() {
   if (!detailsAvailable || !detailsCompiled || detailFrameRendered) return;
+  if (modelRoot?.userData?.resolution === 'startup') return;
   detailFrameRendered = true;
   stage.dataset.detailReady = 'true';
   stage.dataset.detailReadyMs = String(Math.round(performance.now()));
@@ -93,6 +94,16 @@ async function upgradeDetailedView() {
     stage.dataset.compileMs = String(Math.round(performance.now() - compileStarted));
     performance.mark('gear-materials-compiled');
     schedule(2);
+    if (modelRoot.userData.loadDetailed) {
+      stage.dataset.modelResolution = 'startup';
+      const fullStarted = performance.now();
+      const replaced = await modelRoot.userData.loadDetailed(object => renderer.compileAsync(object, camera, scene));
+      if (disposed || !replaced) return;
+      stage.dataset.modelResolution = 'full';
+      stage.dataset.fullModelMs = String(Math.round(performance.now() - fullStarted));
+      renderer.shadowMap.needsUpdate = true;
+      schedule(2);
+    }
   } catch (cause) {
     if (disposed) return;
     console.warn('Camera surface detail could not be prepared:', cause);
