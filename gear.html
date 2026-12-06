@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>My Gear — Kushagra</title>
-<meta name="description" content="Explore Kushagra’s Sony a7V camera. Rotate the body, change the angle, and zoom in to its details.">
+<meta name="description" content="Explore Kushagra’s Sony a7V camera and FE 28–70mm OSS II kit lens. Rotate, change the angle, and zoom in to the details.">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-<link rel="stylesheet" href="gear.css?v=10">
-<link rel="preload" href="sony-a7v-tripo.glb?v=10" as="fetch" crossorigin>
-<link rel="preload" href="gear-measurements.json?v=10" as="fetch" crossorigin>
+<link rel="stylesheet" href="gear.css?v=11">
+<link rel="preload" href="sony-a7v-tripo.glb?v=11" as="fetch" crossorigin>
+<link rel="preload" href="sony-fe2870-ii-tripo.glb?v=11" as="fetch" crossorigin>
+<link rel="preload" href="gear-measurements.json?v=11" as="fetch" crossorigin>
 <script type="importmap">{"imports":{"three":"./gear-three.module.js"}}</script>
 <script>
 performance.mark('gear-document-start');
@@ -33,18 +34,18 @@ performance.mark('gear-document-start');
   }, { once:true });
 })();
 </script>
-<script type="module" src="./gear-render.bundle.js?v=10"></script>
+<script type="module" src="./gear-render.bundle.js?v=11"></script>
 </head>
 <body class="gear-page">
 <a class="skip-link" href="#gear-canvas">Skip to the camera</a>
 <header class="gear-header">
   <a href="./#work" class="gear-back">Back</a>
-  <nav aria-label="Main navigation"><a href="gear.html?v=10" aria-current="page">My Gear</a><a href="./#work">Work</a><a href="./#about">About</a></nav>
+  <nav aria-label="Main navigation"><a href="gear.html?v=11" aria-current="page">My Gear</a><a href="./#work">Work</a><a href="./#about">About</a></nav>
 </header>
 <main class="gear-main">
-  <section id="gear-stage" class="gear-stage" role="region" aria-label="Interactive Sony a7V camera" aria-describedby="gear-help" aria-busy="true" data-view="front" data-ready="pending" data-detail-ready="pending" data-loading="camera-miniature">
-    <canvas id="gear-canvas" tabindex="-1" aria-hidden="true" aria-label="Sony a7V 3D model. Drag to rotate, scroll to zoom, or use arrow keys. Press 0 to reset."></canvas>
-    <div id="gear-loader" class="gear-loader" role="status" aria-label="Loading camera model">
+  <section id="gear-stage" class="gear-stage" role="region" aria-label="Interactive Sony a7V camera and kit lens" aria-describedby="gear-help" aria-busy="true" data-view="front" data-ready="pending" data-detail-ready="pending" data-loading="camera-miniature">
+    <canvas id="gear-canvas" tabindex="-1" aria-hidden="true" aria-label="Sony a7V camera and FE 28–70mm OSS II lens 3D models. Drag to rotate, scroll to zoom, or use arrow keys. Press 0 to reset."></canvas>
+    <div id="gear-loader" class="gear-loader" role="status" aria-label="Loading camera and kit lens">
       <div class="gear-loader-spin" aria-hidden="true"><div class="mini-camera">
         <i class="mini-face mini-front"></i><i class="mini-face mini-back"></i><i class="mini-face mini-left"></i><i class="mini-face mini-right"></i><i class="mini-face mini-top"></i><i class="mini-face mini-bottom"></i>
         <i class="mini-prism"></i><i class="mini-shutter"></i><i class="mini-lens mini-lens-back"></i><i class="mini-lens mini-lens-front"></i>
@@ -60,7 +61,7 @@ performance.mark('gear-document-start');
     <button id="gear-reset" type="button" disabled>Reset</button>
   </div>
   <h1 id="camera-name" class="gear-name">Sony a7V</h1>
-  <p class="sr-only" id="gear-help">Drag with a mouse or one finger to rotate. Scroll or pinch to zoom. Right-drag or use two fingers to move. Keyboard: arrows rotate, + and − zoom, and 0 resets. This is a detailed reconstruction from reference photographs.</p>
+  <p class="sr-only" id="gear-help">Drag with a mouse or one finger to rotate. Scroll or pinch to zoom. Right-drag or use two fingers to move. Keyboard: arrows rotate, + and − zoom, and 0 resets. The camera and kit lens share this view. These are detailed reconstructions from reference photographs.</p>
   <p class="sr-only" id="gear-status" role="status" aria-live="polite"></p>
 </main>
 <noscript><p class="gear-noscript">Enable JavaScript to rotate and zoom the camera.</p></noscript>

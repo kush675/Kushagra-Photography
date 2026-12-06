@@ -271,7 +271,7 @@ try {
   });
   stage.dataset.modelMs = String(Math.round(performance.now() - modelStarted));
   performance.mark('gear-model-ready');
-  if (!model?.isObject3D) throw new Error('The camera model could not be created.');
+  if (!model?.isObject3D) throw new Error('The camera and kit lens could not be created.');
   scene.add(model);
   const box = new THREE.Box3().setFromObject(model);
   const center = box.getCenter(new THREE.Vector3());
@@ -284,6 +284,9 @@ try {
       for (const z of [box.min.z, box.max.z]) modelCorners.push(new THREE.Vector3(x, y, z));
   stage.dataset.modelParts = String(model.children.length);
   stage.dataset.canonicalFrame = 'original';
+  stage.dataset.kitLens = model.userData.kitLens?.model || 'missing';
+  stage.dataset.lensPlacement = 'right-of-camera';
+  stage.dataset.kitLensDimensions = '72.5 × 83 mm';
   stage.dataset.rearMarkings = 'conforming-ink';
   stage.dataset.undersideSlab = 'absent';
   stage.dataset.sensorCoating = 'physical-iridescent';
@@ -413,7 +416,7 @@ try {
   canvas.tabIndex = 0;
   toolbarButtons.forEach(button => { button.disabled = false; });
   if (performance.getEntriesByName('gear-document-start').length) performance.measure('gear-interactive', 'gear-document-start', 'gear-first-frame');
-  announce('Interactive camera ready.');
+  announce('Interactive camera and kit lens ready.');
   updateReadout();
   schedule(2);
 } catch (cause) {

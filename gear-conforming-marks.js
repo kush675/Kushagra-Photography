@@ -208,3 +208,136 @@ export function addConformingMarks(root,body,measurements,resources) {
     resources?.geometries?.delete(geometry);resources?.materials?.delete(material);resources?.textures?.delete(texture);
   }};
 }
+
+function relativeToRoot(object,root){
+ const chain=[];
+ for(let node=object;node&&node!==root;node=node.parent){
+  if(node.matrixAutoUpdate)node.updateMatrix();chain.push(node.matrix);
+ }
+ const matrix=new THREE.Matrix4();
+ for(let i=chain.length-1;i>=0;i--)matrix.multiply(chain[i]);
+ return matrix;
+}
+
+/** Project every free body/metal legend onto its own actual supporting triangles.
+ * Pure geometry entry point allows contact and normals to be audited without WebGL.
+ */
+export function buildManualMarkSurfaces(root,resources){
+ const start=performance.now(),specs=[];
+ root.traverse(object=>{
+  const mark=object.userData?.projectedLabel;if(!mark)return;
+  const matrix=relativeToRoot(object,root),rotation=new THREE.Matrix3().getNormalMatrix(matrix);
+  const center=new THREE.Vector3().setFromMatrixPosition(matrix);
+  const normal=new THREE.Vector3(0,0,1).applyMatrix3(rotation).normalize();
+  const u=new THREE.Vector3(1,0,0).transformDirection(matrix),v=new THREE.Vector3(0,1,0).transformDirection(matrix);
+  const support=mark.support==='body'?null:object.parent;
+  const bounds=new THREE.Box3(),corner=new THREE.Vector3();
+  for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
+   corner.copy(center).addScaledVector(u,x*mark.width/2).addScaledVector(v,y*mark.height/2).addScaledVector(normal,z*8);
+   bounds.expandByPoint(corner);
+  }
+  specs.push({...mark,object,matrix,center,normal,u,v,support,bounds,bucket:{positions:[],normals:[]}});
+ });
+ const stats={method:'existing support triangle projection',offsetMm:.008,labels:[],
+  sourceTriangles:0,candidateTriangles:0,decalTriangles:0,missing:[],buildMs:0};
+ const point=new THREE.Vector3(),normal=new THREE.Vector3(),low=new THREE.Vector3(),high=new THREE.Vector3();
+ const sourceMeshes=[];
+ root.traverse(object=>{if(object.isMesh&&object.geometry?.attributes.position&&!object.userData?.projectedLabel)sourceMeshes.push(object);});
+ for(const object of sourceMeshes){
+  const targets=specs.filter(spec=>{
+   if(!spec.support)return !resources.geometries.has(object.geometry);
+   for(let node=object;node&&node!==root;node=node.parent)if(node===spec.support)return true;
+   return false;
+  });
+  if(!targets.length)continue;
+  const geometry=object.geometry,p=geometry.attributes.position,n=geometry.attributes.normal,index=geometry.index;
+  const matrix=relativeToRoot(object,root),normalMatrix=new THREE.Matrix3().getNormalMatrix(matrix);
+  const world=new Float32Array(p.count*3),worldNormal=new Float32Array(p.count*3);
+  for(let i=0;i<p.count;i++){
+   point.fromBufferAttribute(p,i).applyMatrix4(matrix);point.toArray(world,i*3);
+   if(n)normal.fromBufferAttribute(n,i).applyNormalMatrix(normalMatrix);else normal.set(0,0,0);
+   normal.toArray(worldNormal,i*3);
+  }
+  const count=index?index.count:p.count;stats.sourceTriangles+=count/3;
+  for(let i=0;i<count;i+=3){
+   const ids=[index?index.getX(i):i,index?index.getX(i+1):i+1,index?index.getX(i+2):i+2];
+   const [a,b,c]=ids.map(v=>v*3);
+   low.set(Math.min(world[a],world[b],world[c]),Math.min(world[a+1],world[b+1],world[c+1]),Math.min(world[a+2],world[b+2],world[c+2]));
+   high.set(Math.max(world[a],world[b],world[c]),Math.max(world[a+1],world[b+1],world[c+1]),Math.max(world[a+2],world[b+2],world[c+2]));
+   for(const spec of targets){
+    const bounds=spec.bounds;
+    if(high.x<bounds.min.x||low.x>bounds.max.x||high.y<bounds.min.y||low.y>bounds.max.y||high.z<bounds.min.z||low.z>bounds.max.z)continue;
+    let dot=0;for(const id of ids){normal.fromArray(worldNormal,id*3);dot+=normal.dot(spec.normal);}
+    if(dot<.9)continue;
+    stats.candidateTriangles++;
+    for(const id of ids){const offset=id*3;for(let k=0;k<3;k++){
+     spec.bucket.positions.push(world[offset+k]);spec.bucket.normals.push(worldNormal[offset+k]);
+    }}
+   }
+  }
+ }
+ const raycaster=new THREE.Raycaster(),probe=new THREE.Vector3(),opposite=new THREE.Vector3();
+ const geometries=specs.map(spec=>{
+  const subset=new THREE.BufferGeometry();subset.setAttribute('position',new THREE.Float32BufferAttribute(spec.bucket.positions,3));
+  subset.setAttribute('normal',new THREE.Float32BufferAttribute(spec.bucket.normals,3));subset.computeBoundingSphere();
+  const temporaryMaterial=new THREE.MeshBasicMaterial({side:THREE.FrontSide});
+  const support=new THREE.Mesh(subset,temporaryMaterial);support.updateMatrixWorld();
+  const contacts=[];opposite.copy(spec.normal).negate();
+  for(const x of [-.45,0,.45])for(const y of [-.45,0,.45]){
+   probe.copy(spec.center).addScaledVector(spec.u,x*spec.width).addScaledVector(spec.v,y*spec.height).addScaledVector(spec.normal,8);
+   raycaster.set(probe,opposite);raycaster.near=0;raycaster.far=16;
+   const hit=raycaster.intersectObject(support,false)[0];
+   if(hit)contacts.push(hit.point.clone().sub(spec.center).dot(spec.normal));
+  }
+  const minimum=contacts.length?Math.min(...contacts):0,maximum=contacts.length?Math.max(...contacts):0;
+  const center=spec.center.clone().addScaledVector(spec.normal,(minimum+maximum)/2);
+  const basis=new THREE.Matrix4().makeBasis(spec.u,spec.v,spec.normal),orientation=new THREE.Euler().setFromRotationMatrix(basis);
+  const decal=new DecalGeometry(support,center,orientation,new THREE.Vector3(spec.width,spec.height,Math.max(.12,maximum-minimum+.16)));
+  const p=decal.attributes.position,n=decal.attributes.normal;
+  let minOutward=1,maxOutward=-1;
+  for(let i=0;i<p.count;i++){
+   normal.fromBufferAttribute(n,i).normalize();const dot=normal.dot(spec.normal);minOutward=Math.min(minOutward,dot);maxOutward=Math.max(maxOutward,dot);
+   p.setXYZ(i,p.getX(i)+normal.x*.008,p.getY(i)+normal.y*.008,p.getZ(i)+normal.z*.008);
+  }
+  // Independently measure the finished patch against the original support
+  // triangles, rather than inferring contact merely from the requested offset.
+  const face=new THREE.Triangle(),sample=new THREE.Vector3(),closest=new THREE.Vector3();
+  let minimumDistance=Infinity,maximumDistance=0,maximumNormalOffsetError=0;
+  const vertices=subset.attributes.position;
+  for(let i=0;i<p.count;i++){
+   sample.fromBufferAttribute(p,i);let nearest=Infinity;
+   for(let j=0;j<vertices.count;j+=3){
+    face.a.fromBufferAttribute(vertices,j);face.b.fromBufferAttribute(vertices,j+1);face.c.fromBufferAttribute(vertices,j+2);
+    face.closestPointToPoint(sample,closest);nearest=Math.min(nearest,sample.distanceToSquared(closest));
+   }
+   const distance=Math.sqrt(nearest);minimumDistance=Math.min(minimumDistance,distance);maximumDistance=Math.max(maximumDistance,distance);
+   maximumNormalOffsetError=Math.max(maximumNormalOffsetError,Math.abs(distance-.008));
+  }
+  subset.dispose();temporaryMaterial.dispose();
+  decal.computeBoundingBox();decal.computeBoundingSphere();
+  stats.decalTriangles+=p.count/3;
+  if(!p.count)stats.missing.push(spec.text);
+  stats.labels.push({text:spec.text,sourceAnchor:spec.center.toArray(),support:spec.support?.name||'original Tripo body',
+   triangles:p.count/3,probeHits:contacts.length,probeTotal:9,originalPlaneSignedGapRangeMm:[-maximum,-minimum],
+   offsetMm:.008,outwardNormalDotRange:[minOutward,maxOutward],
+   verifiedVertices:p.count,supportDistanceRangeMm:[minimumDistance,maximumDistance],
+   maximumContactOffsetErrorMm:maximumNormalOffsetError,
+   bounds:{min:decal.boundingBox.min.toArray(),max:decal.boundingBox.max.toArray()}});
+  return decal;
+ });
+ stats.buildMs=Math.round(performance.now()-start);return {specs,geometries,stats};
+}
+
+export function fitManualMarkings(root,resources){
+ const {specs,geometries,stats}=buildManualMarkSurfaces(root,resources);
+ for(let i=0;i<specs.length;i++){
+  const spec=specs[i],geometry=geometries[i],object=spec.object;
+  geometry.applyMatrix4(spec.matrix.clone().invert());
+  resources.geometries.delete(object.geometry);object.geometry.dispose();object.geometry=geometry;resources.geometries.add(geometry);
+  object.visible=geometry.attributes.position.count>0;object.receiveShadow=true;
+  object.material.polygonOffsetFactor=-1;object.material.polygonOffsetUnits=-1;
+  object.userData.surfaceInk={method:'clipped actual support triangles',offsetMm:.008,
+   outwardNormal:spec.normal.toArray(),support:spec.support?.name||'original Tripo body'};
+ }
+ return stats;
+}

@@ -8,15 +8,33 @@ export function addTopControls(ctx) {
   const printTop=[-M/2,0,M];
   const topUp=[0,0,0];
   const ink='#e6e7e5';
-  const printMaterial=map=>{
-    const material=new THREE.MeshStandardMaterial({map,roughness:.61,metalness:.12,
-      transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
-    resources.materials.add(material);return material;
-  };
-  const surface=(map,r,y,parent,name)=>{
-    const o=mesh(new THREE.CircleGeometry(r,96),printMaterial(map),name,[0,y,0],printTop,parent);
-    o.castShadow=false;return o;
-  };
+  // Ink uses the supporting cylinder's own cap/side UVs. It cannot separate
+  // from the control when inspected obliquely or when the assembly is moved.
+  function capInk(control,map,printRadius,description){
+    const geometry=control.geometry,position=geometry.attributes.position,uv=geometry.attributes.uv;
+    const cap=geometry.groups.find(g=>g.materialIndex===1);
+    const visited=new Set();
+    for(let i=cap.start;i<cap.start+cap.count;i++){
+      const vertex=geometry.index?geometry.index.getX(i):i;
+      if(visited.has(vertex))continue;visited.add(vertex);
+      uv.setXY(vertex,.5-position.getX(vertex)/(2*printRadius),
+        .5+position.getZ(vertex)/(2*printRadius));
+    }
+    uv.needsUpdate=true;
+    const base=Array.isArray(control.material)?control.material[0]:control.material;
+    const inkMaterial=base.clone();inkMaterial.color.set(0xffffff);inkMaterial.map=map;
+    inkMaterial.transparent=false;inkMaterial.depthWrite=true;inkMaterial.polygonOffset=false;
+    resources.materials.add(inkMaterial);control.material=[base,inkMaterial,base];
+    control.userData.surfaceInk={description,method:'native supporting cap UV',offsetMm:0,
+      outwardNormal:[0,1,0],vertices:visited.size};
+    return control;
+  }
+  function capMap(radius,base,paint){
+    return texture(1024,1024,(c,w,h)=>{
+      c.fillStyle=base;c.fillRect(0,0,w,h);c.save();c.translate(w/2,h/2);
+      c.scale(w/(2*radius),h/(2*radius));paint(c);c.restore();
+    });
+  }
   const group=(name,pos,rot=[0,0,0])=>{
     const o=new THREE.Group();o.name=name;o.position.set(...pos);o.rotation.set(...rot);root.add(o);return o;
   };
@@ -29,7 +47,7 @@ export function addTopControls(ctx) {
     const dial=group(name,position);dial.userData={controlType:'rotary dial',axis:'+Y',radius,
       knurlTeeth:teeth,roundedKnurlProfile:true,lockPieces:lock?1:0};
     cylinder(radius-.22,height,rim,name+' solid barrel',[0,0,0],topUp,96,dial);
-    cylinder(radius-.57,.65,satin,name+' upper chamfer',[0,height/2-.02,0],topUp,96,dial);
+    const crown=cylinder(radius-.57,.65,satin,name+' upper chamfer',[0,height/2-.02,0],topUp,96,dial);
     const segments=teeth*12,vertices=[],indices=[];
     // Fine machined teeth have a short, rounded flat crest and a clear valley.
     // They roll into the barrel at both ends instead of ending in square tips.
@@ -54,7 +72,7 @@ export function addTopControls(ctx) {
     knurlGeometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
     knurlGeometry.setIndex(indices);knurlGeometry.computeVertexNormals();
     mesh(knurlGeometry,darkMetal,name+' rounded continuous knurled sleeve',[0,0,0],topUp,dial);
-    if(paint)surface(paint,radius-.73,height/2+.34,dial,name+' printed crown');
+    if(paint)capInk(crown,paint,radius-.73,name+' printed crown');
     if(lock){
       // One moulded cap with a rounded lip, seated through the crown surface.
       // Its concealed lower edge overlaps the crown instead of forming a second
@@ -100,7 +118,7 @@ export function addTopControls(ctx) {
 
   // Mode assembly moved away from the EVF shell so its entire circumference shows.
   const modeX=-28,modeZ=4.5;
-  cylinder(10.95,2.75,black,'Still movie S&Q lower switch collar',[modeX,29.5,modeZ],topUp,96);
+  const lowerCollar=cylinder(10.95,2.75,black,'Still movie S&Q lower switch collar',[modeX,29.5,modeZ],topUp,96);
   cylinder(10.4,.65,rim,'Mode collar upper shoulder',[modeX,31.05,modeZ],topUp,96);
   const mode=knurledDial('P A S M 1 2 3 AUTO mode dial',[modeX,34.4,modeZ],10.1,6.1,{teeth:84,paint:modeMap});
   mode.userData.referenceClockwise=['S','M','1','2','3','AUTO','P','A'];
@@ -150,17 +168,26 @@ export function addTopControls(ctx) {
   selector.userData={controlType:'Still movie S&Q selector',followsModeCollar:true,
     radialAngle:selectorAngle,tangentAngle:selectorAngle,innerRadius:selectorInner,
     outerRadius:selectorOuter+.20,crownY:31.395,collarOverlapMm:1.75,gripChannels:4};
-  const switchLegend=texture(768,192,(c,w,h)=>{
-    c.clearRect(0,0,w,h);c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=10;
-    c.strokeRect(40,61,88,59);c.fillRect(61,43,34,19);c.beginPath();c.arc(84,90,18,0,2*M);c.stroke();
-    c.fillRect(293,62,77,55);c.beginPath();c.moveTo(375,76);c.lineTo(420,56);c.lineTo(420,124);c.lineTo(375,106);c.fill();
-    c.font='500 65px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('S&Q',617,91);
+  const switchLegend=texture(2048,256,(c,w,h)=>{
+    c.fillStyle='#08090a';c.fillRect(0,0,w,h);
+    // Cylinder side U runs around the circumference; the texture seam is behind.
+    c.save();c.translate(w/2,h/2);c.scale(w/(2*M*10.95),h/2.75);
+    c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=.18;c.lineJoin='round';
+    c.strokeRect(-7.55,-.55,1.65,1.10);c.fillRect(-7.15,-.85,.65,.32);
+    c.beginPath();c.arc(-6.72,0,.34,0,2*M);c.stroke();
+    c.fillRect(-.85,-.52,1.45,1.04);c.beginPath();c.moveTo(.65,-.28);
+    c.lineTo(1.40,-.65);c.lineTo(1.40,.65);c.lineTo(.65,.28);c.fill();
+    c.font='500 1.55px Arial';c.textAlign='center';c.textBaseline='middle';
+    c.fillText('S&Q',6.30,0);c.restore();
   });
-  // A forward-facing collar legend follows the actual lower, separate switch.
-  const collarLegend=mesh(new THREE.PlaneGeometry(17.5,3.0),printMaterial(switchLegend),
-    'Still photo movie S&Q collar legends',[modeX,29.75,modeZ+10.98],[0,0,0]);
-  collarLegend.castShadow=false;
-  box(.65,.18,2.15,bright,'Fixed mode index behind dial',[modeX,28.63,modeZ-13.05]);
+  switchLegend.wrapS=THREE.RepeatWrapping;switchLegend.offset.x=.5;
+  const collarInk=black.clone();collarInk.color.set(0xffffff);collarInk.map=switchLegend;
+  resources.materials.add(collarInk);lowerCollar.material=[collarInk,black,black];
+  lowerCollar.userData.surfaceInk={description:'Still photo movie S&Q collar legends',
+    method:'native cylindrical side UV',offsetMm:0,outwardNormal:'radial +XZ'};
+  const index=label('',.65,2.15,[modeX,28.63,modeZ-13.05],printTop,
+    {color:ink,icon:'index',support:'body'});
+  index.name='Fixed mode index behind dial';
 
   // The two rear command wheels each have their own seated spindle/overlap.
   cylinder(8.3,1.8,black,'Inner rear dial seated spindle',[-42.5,29.05,-12.7],topUp,64);
@@ -170,11 +197,11 @@ export function addTopControls(ctx) {
 
   // C2 and the red-ring record key sit to the front/right of the mode assembly.
   cylinder(4.55,1.35,black,'C2 button moulded socket',[-40.1,29.05,16.0],topUp,64);
-  cylinder(3.78,1.75,rubber,'C2 raised key',[-40.1,30.45,16.0],topUp,64);
-  label('C2',4.7,2.75,[-40.1,31.36,16.0],printTop,{weight:500,color:ink});
+  const c2=cylinder(3.78,1.75,rubber,'C2 raised key',[-40.1,30.45,16.0],topUp,64);
+  capInk(c2,capMap(3.78,'#0b0c0d',c=>{c.fillStyle=ink;c.font='500 2.12px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('C2',0,.08,4.28);}),3.78,'C2 key legend');
   cylinder(4.72,3.0,black,'Record button moulded socket',[-54.3,29.55,15.9],topUp,64);
-  cylinder(3.83,1.5,rubber,'Record raised button',[-54.3,31.35,15.9],topUp,64);
-  ring(3.13,2.67,.18,red,'Record red circular print',[-54.3,32.13,15.9],[-M/2,0,0]);
+  const record=cylinder(3.83,1.5,rubber,'Record raised button',[-54.3,31.35,15.9],topUp,64);
+  capInk(record,capMap(3.83,'#0b0c0d',c=>{c.strokeStyle='#9b291d';c.lineWidth=.46;c.beginPath();c.arc(0,0,2.90,0,2*M);c.stroke();}),3.83,'Record circular red ink');
 
   // A sloped seated shutter assembly, never a free-floating square platform.
   const shutter=group('Seated power switch and shutter assembly',[-48,33.7,34.0],[.13,0,0]);
@@ -185,25 +212,25 @@ export function addTopControls(ctx) {
   const shutterShellGeometry=new THREE.ExtrudeGeometry(shutterOutline,{depth:2.5,bevelEnabled:true,bevelSegments:5,bevelSize:.35,bevelThickness:.35,curveSegments:40});shutterShellGeometry.rotateX(-M/2);shutterShellGeometry.translate(0,-1.25,0);shutterShellGeometry.computeVertexNormals();
   mesh(shutterShellGeometry,body,'Shutter shoulder integrated plinth',[0,0,0],[0,0,0],shutter);
   cylinder(8.15,1.7,black,'Power switch outer recessed seat',[0,1.75,0],topUp,72,shutter);
-  cylinder(7.25,1.8,rim,'Power ON OFF rotating ring',[0,2.45,0],topUp,72,shutter);
+  const power=cylinder(7.25,1.8,rim,'Power ON OFF rotating ring',[0,2.45,0],topUp,72,shutter);
+  capInk(power,capMap(7.25,'#1e2023',c=>{c.save();c.translate(5.55,3.89);c.rotate(.55);c.fillStyle=ink;c.fillRect(-.375,-.675,.75,1.35);c.restore();}),7.25,'Power switch white position index');
   cylinder(6.12,1.05,black,'Shutter release retaining bevel',[0,3.35,0],topUp,72,shutter);
-  cylinder(5.54,1.22,satin,'Shutter release brushed metal button',[0,4.03,0],topUp,72,shutter);
-  surface(brushedCrown,5.13,4.66,shutter,'Shutter brushed crown');
+  const shutterCap=cylinder(5.54,1.22,satin,'Shutter release brushed metal button',[0,4.03,0],topUp,72,shutter);
+  capInk(shutterCap,brushedCrown,5.13,'Shutter brushed crown');
   rounded(2.1,1.3,4.2,.6,black,'Power switch forward thumb tab',[0,3.02,8.0],[0,0,0],shutter);
-  box(.75,.14,1.35,bright,'Power switch white position index',[-6.0,3.48,-4.2],[0,-.55,0],shutter);
   // Parent label() has no parent argument, so attach and transform locally here.
   for(const [text,pos,width] of [['OFF',[-10.0,1.88,-1.5],4.4],['ON',[-9.9,1.88,-7.0],3.5]]){
-    const o=label(text,width,2.0,[0,0,0],printTop,{weight:600,color:ink});
+    const o=label(text,width,2.0,[0,0,0],printTop,{weight:600,color:ink,support:'body'});
     shutter.add(o);o.position.set(...pos);o.rotation.set(...printTop);
   }
   shutter.userData.foundation={mainDeckTop:28.4,shutterFoundationTop:33.3,
     plinthNominalBottom:32.1,requiresContinuousSupport:true};
 
   // Left shoulder markings. Greek alpha and Roman V match the provided photo.
-  label('α7 V',9.6,2.8,[45.5,28.57,-16.1],printTop,{font:'Arial, sans-serif',weight:500,color:ink});
+  label('α7 V',9.6,2.8,[45.5,28.57,-16.1],printTop,{font:'Arial, sans-serif',weight:500,color:ink,support:'body'});
   const phase=group('Sensor focal plane mark',[45.8,28.6,8.4]);
-  const circle=ring(1.35,1.07,.035,bright,'Focal plane circle',[0,0,0],[-M/2,0,0],phase);circle.castShadow=false;
-  const line=box(5.0,.035,.28,bright,'Focal plane horizontal line',[0,.04,0],[0,0,0],phase);line.castShadow=false;
+  label('',5.0,2.8,[0,0,0],printTop,{color:ink,icon:'focal',support:'body'},phase);
+
 
   root.userData.topControls={reference:'42c9e5dc535530fd2aa7065e0297d98d.avif',
     units:'millimetres',deckHeight:28.4,modeCentre:[modeX,34.4,modeZ],

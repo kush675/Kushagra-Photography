@@ -3,6 +3,7 @@ import {RoundedBoxGeometry} from './gear-rounded-box.js';
 import {addTopControls} from './gear-top-controls.js';
 import {addOpticalHardware} from './gear-optics.js';
 import {addUndersideDetails} from './gear-underside.js';
+import {fitManualMarkings} from './gear-conforming-marks.js';
 
 export function addReferenceDetails(root,measurements,surface){
  const M=Math.PI,resources={geometries:new Set(),materials:new Set(),textures:new Set()};
@@ -23,9 +24,23 @@ export function addReferenceDetails(root,measurements,surface){
  const cylinder=(r,h,m,n,p,rot=[M/2,0,0],seg=64,parent)=>mesh(new THREE.CylinderGeometry(r,r,h,seg),m,n,p,rot,parent);
  const ring=(ro,ri,d,m,n,p,rot=[0,0,0],parent)=>{const s=new THREE.Shape();s.absarc(0,0,ro,0,2*M,false);const h=new THREE.Path();h.absarc(0,0,ri,0,2*M,true);s.holes.push(h);return mesh(new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSegments:3,bevelSize:.025,bevelThickness:.025,curveSegments:64}),m,n,p,rot,parent);};
  function label(text,w,h,pos,rot=[0,0,0],options={},parent=controlsRoot){
-  const map=texture(512,192,(c,cw,ch)=>{c.clearRect(0,0,cw,ch);c.fillStyle=options.color||'#e2e3df';c.font=`${options.weight||500} 140px Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';const measured=c.measureText(text).width;c.save();c.translate(cw/2,ch/2);c.scale(cw*.91/Math.max(1,measured),1);c.fillText(text,0,6);c.restore();});
+  const map=texture(512,192,(c,cw,ch)=>{
+   c.clearRect(0,0,cw,ch);c.fillStyle=c.strokeStyle=options.color||'#e2e3df';
+   if(options.icon){
+    c.save();c.translate(cw/2,ch/2);c.scale(cw/w,ch/h);
+    if(options.icon==='focal'){c.lineWidth=.28;c.beginPath();c.arc(0,0,1.20,0,2*M);c.stroke();c.fillRect(-2.5,-.14,5,.28);}
+    if(options.icon==='index')c.fillRect(-w*.46,-h*.46,w*.92,h*.92);
+    c.restore();
+   }else{
+    c.font=`${options.weight||500} 140px ${options.font||'Arial,sans-serif'}`;c.textAlign='center';c.textBaseline='middle';
+    const measured=c.measureText(text).width;c.save();c.translate(cw/2,ch/2);c.scale(cw*.91/Math.max(1,measured),1);c.fillText(text,0,6);c.restore();
+   }
+  });
   const m=mat({map,transparent:true,depthWrite:false,roughness:.78,metalness:0,polygonOffset:true,polygonOffsetFactor:-2});
-  const o=mesh(new THREE.PlaneGeometry(w,h),m,'Marking · '+text,pos,rot,parent);o.castShadow=false;return o;
+  const o=mesh(new THREE.PlaneGeometry(w,h),m,'Marking · '+text,pos,rot,parent);o.castShadow=false;
+  // Underside labels are fitted to their measured surface in gear-underside.
+  if(!parent.name.startsWith('Details seated directly'))o.userData.projectedLabel={text:text||options.icon,width:w,height:h,support:options.support||'parent'};
+  return o;
  }
  addTopControls({root:controlsRoot,resources,texture,mat,mesh,rounded,box,cylinder,ring,label,materials:{body,rubber,black,satin,metal,darkMetal,red},M});
  for(const o of controlsRoot.children){
@@ -54,6 +69,8 @@ export function addReferenceDetails(root,measurements,surface){
  for(const x of [4.1,16.6])cylinder(.55,.12,darkMetal,'Hot shoe fastener',[x,43.32,-15.1],[0,0,0],20,shoe);
 
  const under=addUndersideDetails(root,resources,{texture,mat,mesh,label,cylinder,ring},surface);
+ // Fit after the final control translations, and only against the real support.
+ root.userData.manualMarkingFit=fitManualMarkings(root,resources);
  root.userData.manualDetailParts=0;for(const g of [controlsRoot,optics.group,shoe,under])g.traverse(o=>{if(o.isMesh)root.userData.manualDetailParts++;});
  root.userData.detailResources=resources;
  return {controlsRoot,shoe,under};
