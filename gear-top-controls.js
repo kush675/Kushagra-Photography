@@ -30,15 +30,18 @@ export function addTopControls(ctx) {
       knurlTeeth:teeth,roundedKnurlProfile:true,lockPieces:lock?1:0};
     cylinder(radius-.22,height,rim,name+' solid barrel',[0,0,0],topUp,96,dial);
     cylinder(radius-.57,.65,satin,name+' upper chamfer',[0,height/2-.02,0],topUp,96,dial);
-    const segments=teeth*8,vertices=[],indices=[];
-    // The ridge gently rolls into the barrel at both ends. The eight samples
-    // around each shallow ridge also round its crest and the valley between.
-    const profile=[[-.435,-.36,0],[-.425,-.30,.18],[-.408,-.245,.62],[-.38,-.205,1],
-      [.38,-.205,1],[.408,-.245,.62],[.425,-.30,.18],[.435,-.36,0]];
+    const segments=teeth*12,vertices=[],indices=[];
+    // Fine machined teeth have a short, rounded flat crest and a clear valley.
+    // They roll into the barrel at both ends instead of ending in square tips.
+    const profile=[[-.475,-.40,0],[-.465,-.33,.18],[-.447,-.285,.65],[-.415,-.25,1],
+      [.415,-.25,1],[.447,-.285,.65],[.465,-.33,.18],[.475,-.40,0]];
     for(const [y,inset,blend] of profile){
       for(let i=0;i<segments;i++){
         const a=i/segments*2*M;
-        const r=radius+inset+.145*blend*(.5+.5*Math.cos(a*teeth));
+        const phase=i%12/12,distance=Math.min(phase,1-phase);
+        const crest=distance<=.10?1:distance>=.40?0:
+          .5+.5*Math.cos((distance-.10)/.30*M);
+        const r=radius+inset+.32*blend*crest;
         vertices.push(Math.cos(a)*r,y*height,Math.sin(a)*r);
       }
     }
@@ -101,11 +104,52 @@ export function addTopControls(ctx) {
   cylinder(10.4,.65,rim,'Mode collar upper shoulder',[modeX,31.05,modeZ],topUp,96);
   const mode=knurledDial('P A S M 1 2 3 AUTO mode dial',[modeX,34.4,modeZ],10.1,6.1,{teeth:84,paint:modeMap});
   mode.userData.referenceClockwise=['S','M','1','2','3','AUTO','P','A'];
-  // The switch tab projects forward of the upper mode dial; its textured grip is visible.
-  rounded(5.4,3.5,4.5,.85,rim,'Still movie S&Q selector tab',[modeX+2.2,30.8,modeZ+11.4],[0,-.24,0]);
-  // Shallow channels sit on the flat crown of this one moulded selector. The
-  // former tall boxes projected 0.9mm above it and resembled another button.
-  for(let i=0;i<4;i++)box(.24,.035,2.65,black,'Selector tab traction groove '+i,[modeX+.7+i*.8,32.57,modeZ+11.4],[0,-.24,0]);
+  // The small selector grows from the lower collar. Its inner and outer edges
+  // follow that collar's circle instead of being a skewed rectangular button.
+  const selectorAngle=Math.atan2(2.2,11.4),selectorHalfAngle=.225;
+  const selectorInner=9.2,selectorOuter=12.0,selectorHeight=2.05;
+  const selector=group('Still movie S&Q selector tab',[modeX,30.25,modeZ]);
+  const selectorOutline=new THREE.Shape();
+  const selectorA0=M/2-selectorAngle+selectorHalfAngle,
+    selectorA1=M/2-selectorAngle-selectorHalfAngle;
+  selectorOutline.absarc(0,0,selectorOuter,selectorA0,selectorA1,true);
+  selectorOutline.lineTo(Math.cos(selectorA1)*selectorInner,Math.sin(selectorA1)*selectorInner);
+  selectorOutline.absarc(0,0,selectorInner,selectorA1,selectorA0,false);
+  selectorOutline.closePath();
+  const selectorGrip=texture(512,256,(c,w,h)=>{
+    c.fillStyle='#c4c4c4';c.fillRect(0,0,w,h);
+    for(let i=0;i<4;i++){
+      const x=w*(.20+i*.20),half=w*.030,y=h*.18,length=h*.70,r=h*.055;
+      const g=c.createLinearGradient(x-half,0,x+half,0);
+      g.addColorStop(0,'#c4c4c4');g.addColorStop(.25,'#969696');
+      g.addColorStop(.5,'#454545');g.addColorStop(.75,'#969696');g.addColorStop(1,'#c4c4c4');
+      c.fillStyle=g;c.beginPath();c.moveTo(x-half+r,y);c.lineTo(x+half-r,y);
+      c.quadraticCurveTo(x+half,y,x+half,y+r);c.lineTo(x+half,y+length-r);
+      c.quadraticCurveTo(x+half,y+length,x+half-r,y+length);c.lineTo(x-half+r,y+length);
+      c.quadraticCurveTo(x-half,y+length,x-half,y+length-r);c.lineTo(x-half,y+r);
+      c.quadraticCurveTo(x-half,y,x-half+r,y);c.fill();
+    }
+  });
+  selectorGrip.colorSpace=THREE.NoColorSpace;
+  const selectorCap=rim.clone();selectorCap.bumpMap=selectorGrip;selectorCap.bumpScale=.18;
+  resources.materials.add(selectorCap);
+  const selectorUV=(vertices,index)=>{
+    const x=vertices[index*3],z=vertices[index*3+1];
+    return new THREE.Vector2((Math.atan2(x,z)-selectorAngle+selectorHalfAngle)/(2*selectorHalfAngle),
+      (Math.hypot(x,z)-selectorInner)/(selectorOuter-selectorInner));
+  };
+  const selectorGeometry=new THREE.ExtrudeGeometry(selectorOutline,{depth:selectorHeight,
+    bevelEnabled:true,bevelSegments:5,bevelSize:.20,bevelThickness:.12,curveSegments:48,
+    UVGenerator:{
+      generateTopUV:(geometry,vertices,a,b,c)=>[a,b,c].map(i=>selectorUV(vertices,i)),
+      generateSideWallUV:(geometry,vertices,a,b,c,d)=>[a,b,c,d].map(i=>selectorUV(vertices,i))
+    }});
+  selectorGeometry.rotateX(M/2);selectorGeometry.translate(0,selectorHeight/2,0);
+  selectorGeometry.computeVertexNormals();
+  mesh(selectorGeometry,[selectorCap,rim],'Selector moulded curved body',[0,0,0],topUp,selector);
+  selector.userData={controlType:'Still movie S&Q selector',followsModeCollar:true,
+    radialAngle:selectorAngle,tangentAngle:selectorAngle,innerRadius:selectorInner,
+    outerRadius:selectorOuter+.20,crownY:31.395,collarOverlapMm:1.75,gripChannels:4};
   const switchLegend=texture(768,192,(c,w,h)=>{
     c.clearRect(0,0,w,h);c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=10;
     c.strokeRect(40,61,88,59);c.fillRect(61,43,34,19);c.beginPath();c.arc(84,90,18,0,2*M);c.stroke();

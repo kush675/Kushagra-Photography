@@ -20,9 +20,7 @@ let renderer, scene, camera, controls, environmentMap, modelRoot, inspectionLigh
 let resizeObserver, visibilityObserver;
 let frameId = 0, visible = true, disposed = false, interacting = false;
 let renderReady = false, detailsAvailable = false, detailsCompiled = false, detailFrameRendered = false;
-let textureReadyPromise, detailedModel;
-const originalMeshMaterials = new Map();
-const lightweightMaterials = new Map();
+let textureReadyPromise;
 let initialFitDistance = 300, radius = 80, fitDistance = 300;
 let hasInteracted = false, previousTime = 0, settleFrames = 0;
 const initialDirection = new THREE.Vector3(0, 0, 1);
@@ -41,74 +39,10 @@ function announce(message) { status.textContent = message; }
 
 function markDetailedFrame() {
   if (!detailsAvailable || !detailsCompiled || detailFrameRendered) return;
-  if (modelRoot?.userData?.resolution === 'startup') return;
   detailFrameRendered = true;
   stage.dataset.detailReady = 'true';
   stage.dataset.detailReadyMs = String(Math.round(performance.now()));
   performance.mark('gear-detail-frame');
-}
-
-function lightweightMaterial(original) {
-  if (lightweightMaterials.has(original)) return lightweightMaterials.get(original);
-  const material = new THREE.MeshStandardMaterial({
-    color:original.color || 0xffffff, map:original.map || null,
-    roughness:original.roughness ?? .7, metalness:original.metalness ?? 0,
-    emissive:original.emissive || 0x000000,
-    transparent:original.transparent, opacity:original.opacity,
-    alphaTest:original.alphaTest, side:original.side,
-    depthWrite:original.depthWrite, depthTest:original.depthTest,
-    polygonOffset:original.polygonOffset, polygonOffsetFactor:original.polygonOffsetFactor,
-    polygonOffsetUnits:original.polygonOffsetUnits
-  });
-  material.toneMapped = original.toneMapped;
-  lightweightMaterials.set(original, material);
-  return material;
-}
-
-function prepareGeometryView() {
-  // Cloning Object3D shares all geometry, textures, and original material resources.
-  detailedModel = modelRoot.clone(true);
-  modelRoot.traverse(object => {
-    if (!object.isMesh || !object.material) return;
-    originalMeshMaterials.set(object, object.material);
-    object.material = Array.isArray(object.material)
-      ? object.material.map(lightweightMaterial) : lightweightMaterial(object.material);
-  });
-  stage.dataset.quality = 'geometry';
-}
-
-async function upgradeDetailedView() {
-  if (disposed || stage.dataset.ready === 'false') return;
-  const compileStarted = performance.now();
-  try {
-    await Promise.all([renderer.compileAsync(detailedModel, camera, scene), textureReadyPromise]);
-    if (disposed || stage.dataset.ready === 'false') return;
-    originalMeshMaterials.forEach((material, object) => { object.material = material; });
-    originalMeshMaterials.clear();
-    lightweightMaterials.forEach(material => material.dispose());
-    lightweightMaterials.clear();
-    detailedModel.clear();
-    detailedModel = null;
-    detailsCompiled = true;
-    stage.dataset.quality = 'detailed';
-    stage.dataset.compileMs = String(Math.round(performance.now() - compileStarted));
-    performance.mark('gear-materials-compiled');
-    schedule(2);
-    if (modelRoot.userData.loadDetailed) {
-      stage.dataset.modelResolution = 'startup';
-      const fullStarted = performance.now();
-      const replaced = await modelRoot.userData.loadDetailed(object => renderer.compileAsync(object, camera, scene));
-      if (disposed || !replaced) return;
-      stage.dataset.modelResolution = 'full';
-      stage.dataset.fullModelMs = String(Math.round(performance.now() - fullStarted));
-      renderer.shadowMap.needsUpdate = true;
-      schedule(2);
-    }
-  } catch (cause) {
-    if (disposed) return;
-    console.warn('Camera surface detail could not be prepared:', cause);
-    stage.dataset.detailReady = 'fallback';
-  }
 }
 
 function studioEnvironment() {
@@ -133,6 +67,7 @@ function studioEnvironment() {
   softbox(1.2, 5, [4.5, 1.5, 3], 4);
   softbox(5, 1.5, [-.5, 5, -1.3], 5);
   softbox(3, 4, [2, 2, -5], 5);
+  softbox(4.5, 3.5, [-1, -4, 1.5], 4);
   environment.dispose = () => panels.forEach(panel => {
     panel.geometry.dispose();
     panel.material.dispose();
@@ -146,6 +81,8 @@ function fail(message) {
   stage.setAttribute('aria-busy', 'false');
   stage.dataset.ready = 'false';
   stage.classList.remove('is-ready');
+  document.querySelector('#gear-loader').hidden = true;
+  stage.dataset.loading = 'error';
   canvas.setAttribute('aria-hidden', 'true');
   canvas.tabIndex = -1;
   toolbarButtons.forEach(button => { button.disabled = true; });
@@ -285,11 +222,6 @@ function dispose() {
     modelRoot.userData.dispose();
     scene?.remove(modelRoot);
   }
-  lightweightMaterials.forEach(material => material.dispose());
-  lightweightMaterials.clear();
-  originalMeshMaterials.clear();
-  detailedModel?.clear();
-  detailedModel = null;
   const resources = new Set();
   scene?.traverse(object => {
     if (object.geometry) resources.add(object.geometry);
@@ -325,20 +257,16 @@ try {
 
   const model = await createCameraModel();
   modelRoot = model;
+  if (stage.dataset.ready === 'false') { dispose(); return; }
   stage.dataset.modelBuildMs = String(Math.round(performance.now() - modelStarted));
   const textureStarted = performance.now();
-  // Texture maps refine the already visible geometry instead of blocking its first frame.
+  // Keep the miniature loading camera visible until every full-detail texture is ready.
   textureReadyPromise = Promise.resolve(model?.userData?.ready).then(() => {
     if (disposed) return;
     detailsAvailable = true;
     stage.dataset.textureMs = String(Math.round(performance.now() - textureStarted));
     stage.dataset.textureReadyMs = String(Math.round(performance.now()));
     performance.mark('gear-textures-ready');
-    schedule(2);
-  }).catch(cause => {
-    if (disposed) return;
-    console.warn('Camera detail maps were unavailable:', cause);
-    stage.dataset.detailReady = 'fallback';
     schedule(2);
   });
   stage.dataset.modelMs = String(Math.round(performance.now() - modelStarted));
@@ -360,7 +288,7 @@ try {
   stage.dataset.undersideSlab = 'absent';
   stage.dataset.sensorCoating = 'physical-iridescent';
 
-  scene.add(new THREE.HemisphereLight(0xe1e4e7, 0x181818, .35));
+  scene.add(new THREE.HemisphereLight(0xe1e4e7, 0x777d84, .55));
   const keyLight = new THREE.DirectionalLight(0xffffff, 2.8);
   keyLight.position.set(-150, 170, 150);
   keyLight.castShadow = true;
@@ -381,6 +309,12 @@ try {
   const fillLight = new THREE.DirectionalLight(0xffffff, .16);
   fillLight.position.set(80, -30, 160);
   scene.add(fillLight);
+  const lowerFill = new THREE.DirectionalLight(0xffffff, 2.2);
+  lowerFill.position.set(-75, -170, 95);
+  scene.add(lowerFill);
+  const lowerEdge = new THREE.DirectionalLight(0xffffff, .8);
+  lowerEdge.position.set(90, -110, -130);
+  scene.add(lowerEdge);
   inspectionLight = new THREE.DirectionalLight(0xffffff, 2.4);
   inspectionLight.castShadow = false;
   scene.add(inspectionLight, inspectionLight.target);
@@ -447,8 +381,15 @@ try {
   });
   window.addEventListener('pageshow', event => { if (event.persisted) schedule(2); });
   resize();
-  prepareGeometryView();
-  // Render the actual mesh immediately with fewer shader features.
+  await textureReadyPromise;
+  const compileStarted = performance.now();
+  await renderer.compileAsync(scene, camera);
+  if (disposed || stage.dataset.ready === 'false') { dispose(); return; }
+  detailsCompiled = true;
+  stage.dataset.quality = 'detailed';
+  stage.dataset.modelResolution = 'full';
+  stage.dataset.compileMs = String(Math.round(performance.now() - compileStarted));
+  // The first revealed frame uses the full mesh and original 4K materials.
   controls.update();
   const firstRenderStarted = performance.now();
   trackInspectionLight();
@@ -466,6 +407,8 @@ try {
   stage.setAttribute('aria-busy', 'false');
   stage.dataset.ready = 'true';
   stage.classList.add('is-ready');
+  document.querySelector('#gear-loader').hidden = true;
+  stage.dataset.loading = 'complete';
   canvas.setAttribute('aria-hidden', 'false');
   canvas.tabIndex = 0;
   toolbarButtons.forEach(button => { button.disabled = false; });
@@ -473,7 +416,6 @@ try {
   announce('Interactive camera ready.');
   updateReadout();
   schedule(2);
-  setTimeout(upgradeDetailedView, 0);
 } catch (cause) {
   console.error('Camera viewer could not start:', cause);
   fail('The 3D camera could not load. Reload the view to try again.');

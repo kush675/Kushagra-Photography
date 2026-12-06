@@ -7,9 +7,9 @@
 <title>My Gear — Kushagra</title>
 <meta name="description" content="Explore Kushagra’s Sony a7V camera. Rotate the body, change the angle, and zoom in to its details.">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-<link rel="stylesheet" href="gear.css?v=5">
-<link rel="preload" href="sony-a7v-startup.glb?v=9" as="fetch" crossorigin>
-<link rel="preload" href="gear-measurements.json?v=9" as="fetch" crossorigin>
+<link rel="stylesheet" href="gear.css?v=10">
+<link rel="preload" href="sony-a7v-tripo.glb?v=10" as="fetch" crossorigin>
+<link rel="preload" href="gear-measurements.json?v=10" as="fetch" crossorigin>
 <script type="importmap">{"imports":{"three":"./gear-three.module.js"}}</script>
 <script>
 performance.mark('gear-document-start');
@@ -21,6 +21,7 @@ performance.mark('gear-document-start');
     document.getElementById('gear-status').textContent = 'The 3D camera could not start. Reload the view to try again.';
     stage.setAttribute('aria-busy', 'false');
     stage.dataset.ready = 'false';
+    document.getElementById('gear-loader').hidden = true;
     document.querySelectorAll('.gear-toolbar button').forEach(button => { button.disabled = true; });
     document.getElementById('gear-retry').onclick = () => location.reload();
   }
@@ -28,21 +29,27 @@ performance.mark('gear-document-start');
     if (event.target instanceof HTMLScriptElement && event.target.type === 'module') showLoadFailure();
   }, true);
   window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(showLoadFailure, 20000);
+    setTimeout(showLoadFailure, 45000);
   }, { once:true });
 })();
 </script>
-<script type="module" src="./gear-render.bundle.js?v=9"></script>
+<script type="module" src="./gear-render.bundle.js?v=10"></script>
 </head>
 <body class="gear-page">
 <a class="skip-link" href="#gear-canvas">Skip to the camera</a>
 <header class="gear-header">
   <a href="./#work" class="gear-back">Back</a>
-  <nav aria-label="Main navigation"><a href="gear.html?v=9" aria-current="page">My Gear</a><a href="./#work">Work</a><a href="./#about">About</a></nav>
+  <nav aria-label="Main navigation"><a href="gear.html?v=10" aria-current="page">My Gear</a><a href="./#work">Work</a><a href="./#about">About</a></nav>
 </header>
 <main class="gear-main">
-  <section id="gear-stage" class="gear-stage" role="region" aria-label="Interactive Sony a7V camera" aria-describedby="gear-help" aria-busy="true" data-view="front" data-ready="pending" data-detail-ready="pending">
+  <section id="gear-stage" class="gear-stage" role="region" aria-label="Interactive Sony a7V camera" aria-describedby="gear-help" aria-busy="true" data-view="front" data-ready="pending" data-detail-ready="pending" data-loading="camera-miniature">
     <canvas id="gear-canvas" tabindex="-1" aria-hidden="true" aria-label="Sony a7V 3D model. Drag to rotate, scroll to zoom, or use arrow keys. Press 0 to reset."></canvas>
+    <div id="gear-loader" class="gear-loader" role="status" aria-label="Loading camera model">
+      <div class="gear-loader-spin" aria-hidden="true"><div class="mini-camera">
+        <i class="mini-face mini-front"></i><i class="mini-face mini-back"></i><i class="mini-face mini-left"></i><i class="mini-face mini-right"></i><i class="mini-face mini-top"></i><i class="mini-face mini-bottom"></i>
+        <i class="mini-prism"></i><i class="mini-shutter"></i><i class="mini-lens mini-lens-back"></i><i class="mini-lens mini-lens-front"></i>
+      </div></div>
+    </div>
     <div id="gear-error" class="gear-error" hidden><p>The interactive view couldn’t start.</p><button id="gear-retry" type="button">Retry</button></div>
   </section>
   <p class="gear-pointer-help" aria-hidden="true"><span class="gear-mouse-help">Drag to rotate · Scroll to zoom</span><span class="gear-touch-help">Drag to rotate · Pinch to zoom</span></p>
