@@ -103,7 +103,9 @@ export function addTopControls(ctx) {
   mode.userData.referenceClockwise=['S','M','1','2','3','AUTO','P','A'];
   // The switch tab projects forward of the upper mode dial; its textured grip is visible.
   rounded(5.4,3.5,4.5,.85,rim,'Still movie S&Q selector tab',[modeX+2.2,30.8,modeZ+11.4],[0,-.24,0]);
-  for(let i=0;i<4;i++)box(.38,1.6,3.3,black,'Selector tab traction groove '+i,[modeX+.7+i*.8,32.65,modeZ+11.4],[0,-.24,0]);
+  // Shallow channels sit on the flat crown of this one moulded selector. The
+  // former tall boxes projected 0.9mm above it and resembled another button.
+  for(let i=0;i<4;i++)box(.24,.035,2.65,black,'Selector tab traction groove '+i,[modeX+.7+i*.8,32.57,modeZ+11.4],[0,-.24,0]);
   const switchLegend=texture(768,192,(c,w,h)=>{
     c.clearRect(0,0,w,h);c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=10;
     c.strokeRect(40,61,88,59);c.fillRect(61,43,34,19);c.beginPath();c.arc(84,90,18,0,2*M);c.stroke();

@@ -7,13 +7,13 @@ import {addRearControls} from './gear-rear-controls.js';
 
 export async function createCameraModel() {
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
- const fullUrl=new URL('./sony-a7v-tripo.glb?v=8',import.meta.url).href;
- const startupUrl=new URL('./sony-a7v-startup.glb?v=8',import.meta.url).href;
+ const fullUrl=new URL('./sony-a7v-tripo.glb?v=9',import.meta.url).href;
+ const startupUrl=new URL('./sony-a7v-startup.glb?v=9',import.meta.url).href;
  const json=url=>fetch(url).then(r=>{if(!r.ok)throw new Error('Camera reference details unavailable');return r.json();});
  const [gltf,measurements,surface]=await Promise.all([
   loader.loadAsync(startupUrl).catch(()=>loader.loadAsync(fullUrl)),
-  json(new URL('./gear-measurements.json?v=8',import.meta.url)),
-  json(new URL('./gear-underside-surface.json?v=8',import.meta.url))
+  json(new URL('./gear-measurements.json?v=9',import.meta.url)),
+  json(new URL('./gear-underside-surface.json?v=9',import.meta.url))
  ]);
  let cancelled=false;
  const noise=new Uint8Array(128*128*4);let seed=1751;for(let i=0;i<noise.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const v=120+(seed&15);noise[i]=noise[i+1]=noise[i+2]=v;noise[i+3]=255;}
