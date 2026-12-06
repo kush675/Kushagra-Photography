@@ -113,7 +113,7 @@ async function upgradeDetailedView() {
 
 function studioEnvironment() {
   const environment = new THREE.Scene();
-  environment.background = new THREE.Color(0x070707);
+  environment.background = new THREE.Color(0x919191);
   const panels = [];
   function softbox(width, height, position, intensity) {
     const geometry = new THREE.PlaneGeometry(width, height);
@@ -128,7 +128,7 @@ function studioEnvironment() {
     environment.add(panel);
     panels.push(panel);
   }
-  // Dark gaps between the reflected softboxes define the bayonet and coated edges.
+  // Neutral studio fill keeps polished silver from inheriting a baked black half.
   softbox(5.2, 4.8, [-2.5, 3.3, 6], 7);
   softbox(1.2, 5, [4.5, 1.5, 3], 4);
   softbox(5, 1.5, [-.5, 5, -1.3], 5);
@@ -355,6 +355,10 @@ try {
     for (const y of [box.min.y, box.max.y])
       for (const z of [box.min.z, box.max.z]) modelCorners.push(new THREE.Vector3(x, y, z));
   stage.dataset.modelParts = String(model.children.length);
+  stage.dataset.canonicalFrame = 'original';
+  stage.dataset.rearMarkings = 'conforming-ink';
+  stage.dataset.undersideSlab = 'absent';
+  stage.dataset.sensorCoating = 'physical-iridescent';
 
   scene.add(new THREE.HemisphereLight(0xe1e4e7, 0x181818, .35));
   const keyLight = new THREE.DirectionalLight(0xffffff, 2.8);

@@ -1,13 +1,13 @@
 (() => {
-  const link = document.querySelector('a[href="gear.html"]');
+  const link = document.querySelector('a[href^="gear.html"]');
   if (!link) return;
   let started = false;
   function warmCamera() {
     if (started) return;
     started = true;
     for (const [rel, href, as] of [
-      ['modulepreload', 'gear-render.bundle.js?v=6', 'script'],
-      ['prefetch', 'gear.html', 'document'],
+      ['modulepreload', 'gear-render.bundle.js?v=8', 'script'],
+      ['prefetch', 'gear.html?v=8', 'document'],
       ['prefetch', 'gear-sensor-film.png', 'image']
     ]) {
       const hint = document.createElement('link');
@@ -17,7 +17,7 @@
       hint.fetchPriority = 'low';
       document.head.append(hint);
     }
-    for (const name of ['sony-a7v-startup.glb','gear-measurements.json','sony-a7v-tripo.glb']) {
+    for (const name of ['sony-a7v-startup.glb?v=8','gear-measurements.json?v=8','gear-underside-surface.json?v=8','sony-a7v-tripo.glb?v=8']) {
       fetch(new URL(name,document.baseURI),{cache:'force-cache',priority:'low'})
         .then(response=>response.ok?response.arrayBuffer():undefined).catch(()=>{});
     }

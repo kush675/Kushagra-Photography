@@ -23,26 +23,43 @@ export function addTopControls(ctx) {
   const bright=mat({color:0xddddda,roughness:.7,metalness:0});
   const rim=mat({color:0x1e2023,roughness:.37,metalness:.36});
 
-  // All knurls are raised geometry, retained in their dial's own rotary group.
-  // Collars overlap the deck; their upper teeth are never hidden by the shell.
+  // A continuous rounded knurl profile avoids the sharp projecting corners of
+  // separate box teeth. Each sleeve remains in its dial's own rotary group.
   function knurledDial(name,position,radius,height,{teeth=72,lock=false,paint=null}={}) {
-    const dial=group(name,position);dial.userData={controlType:'rotary dial',axis:'+Y',radius};
+    const dial=group(name,position);dial.userData={controlType:'rotary dial',axis:'+Y',radius,
+      knurlTeeth:teeth,roundedKnurlProfile:true,lockPieces:lock?1:0};
     cylinder(radius-.22,height,rim,name+' solid barrel',[0,0,0],topUp,96,dial);
     cylinder(radius-.57,.65,satin,name+' upper chamfer',[0,height/2-.02,0],topUp,96,dial);
-    const toothGeometry=new THREE.BoxGeometry(.54,height*.77,.68);
-    resources.geometries.add(toothGeometry);
-    const knurls=new THREE.InstancedMesh(toothGeometry,darkMetal,teeth);
-    knurls.name=name+' individual knurled ridges';knurls.castShadow=true;knurls.receiveShadow=true;
-    const item=new THREE.Object3D();
-    for(let i=0;i<teeth;i++){
-      const a=i/teeth*2*M;item.position.set(Math.cos(a)*(radius-.12),0,Math.sin(a)*(radius-.12));
-      item.rotation.set(0,-a,0);item.updateMatrix();knurls.setMatrixAt(i,item.matrix);
+    const segments=teeth*8,vertices=[],indices=[];
+    // The ridge gently rolls into the barrel at both ends. The eight samples
+    // around each shallow ridge also round its crest and the valley between.
+    const profile=[[-.435,-.36,0],[-.425,-.30,.18],[-.408,-.245,.62],[-.38,-.205,1],
+      [.38,-.205,1],[.408,-.245,.62],[.425,-.30,.18],[.435,-.36,0]];
+    for(const [y,inset,blend] of profile){
+      for(let i=0;i<segments;i++){
+        const a=i/segments*2*M;
+        const r=radius+inset+.145*blend*(.5+.5*Math.cos(a*teeth));
+        vertices.push(Math.cos(a)*r,y*height,Math.sin(a)*r);
+      }
     }
-    dial.add(knurls);
+    for(let row=0;row<profile.length-1;row++)for(let i=0;i<segments;i++){
+      const next=(i+1)%segments,a=row*segments+i,b=row*segments+next,
+        c=(row+1)*segments+i,d=(row+1)*segments+next;
+      indices.push(a,c,b,b,c,d);
+    }
+    const knurlGeometry=new THREE.BufferGeometry();
+    knurlGeometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+    knurlGeometry.setIndex(indices);knurlGeometry.computeVertexNormals();
+    mesh(knurlGeometry,darkMetal,name+' rounded continuous knurled sleeve',[0,0,0],topUp,dial);
     if(paint)surface(paint,radius-.73,height/2+.34,dial,name+' printed crown');
     if(lock){
-      cylinder(3.05,.8,black,name+' lock button seat',[0,height/2+.45,0],topUp,48,dial);
-      cylinder(2.52,.75,rubber,name+' recessed centre lock',[0,height/2+.9,0],topUp,48,dial);
+      // One moulded cap with a rounded lip, seated through the crown surface.
+      // Its concealed lower edge overlaps the crown instead of forming a second
+      // visible puck beneath the lock button.
+      const lockProfile=[[0,.20],[2.30,.20],[2.48,.23],[2.61,.33],[2.64,.52],
+        [2.59,.72],[2.46,.84],[2.25,.88],[0,.88]]
+        .map(([r,y])=>new THREE.Vector2(r,height/2+y));
+      mesh(new THREE.LatheGeometry(lockProfile,96),rubber,name+' recessed centre lock',[0,0,0],topUp,dial);
     }
     return dial;
   }
